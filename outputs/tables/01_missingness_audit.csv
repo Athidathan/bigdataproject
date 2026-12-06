@@ -1,0 +1,33 @@
+table,column,null_count,null_pct,category,semantic_treatment
+collection_events,time,0,0.0,Clean,Complete data
+collection_events,type,0,0.0,Clean,Complete data
+collection_events,collection_id,0,0.0,Clean,Complete data
+collection_events,scheduling_class,0,0.0,Clean,Complete data
+collection_events,priority,0,0.0,Clean,Complete data
+collection_events,user,0,0.0,Clean,Complete data
+collection_events,max_per_machine,102392,99.63,Structural (Intentional) Null,Null indicates NO per-machine constraint (unlimited)
+collection_events,vertical_scaling,0,0.0,Clean,Complete data
+collection_events,scheduler,0,0.0,Clean,Complete data
+collection_events,parent_collection_id,36025,35.05,Structural (Intentional) Null,Null indicates standalone ROOT job (no parent master)
+collection_events,weight_job,0,0.0,Clean,Complete data
+collection_events,is_core,0,0.0,Clean,Complete data
+instance_events (sample),time,0,0.0,Clean,Complete data
+instance_events (sample),type,0,0.0,Clean,Complete data
+instance_events (sample),collection_id,0,0.0,Clean,Complete data
+instance_events (sample),instance_index,0,0.0,Clean,Complete data
+instance_events (sample),machine_id,248733,49.75,Structural Null,Task not yet placed onto host machine (pre-schedule)
+instance_events (sample),scheduling_class,0,0.0,Clean,Complete data
+instance_events (sample),priority,0,0.0,Clean,Complete data
+instance_events (sample),req_cpus,10,0.0,Clean,Complete data
+instance_events (sample),req_mem,10,0.0,Clean,Complete data
+instance_events (sample),weight_job,0,0.0,Clean,Complete data
+instance_events (sample),is_core,0,0.0,Clean,Complete data
+instance_usage,start_time,0,0.0,Clean,Complete telemetry record
+instance_usage,end_time,0,0.0,Clean,Complete telemetry record
+instance_usage,collection_id,0,0.0,Clean,Complete telemetry record
+instance_usage,instance_index,0,0.0,Clean,Complete telemetry record
+instance_usage,machine_id,0,0.0,Clean,Complete telemetry record
+instance_usage,avg_cpus,0,0.0,Clean,Complete telemetry record
+instance_usage,avg_mem,0,0.0,Clean,Complete telemetry record
+instance_usage,assigned_memory,0,0.0,Clean,Complete telemetry record
+instance_usage,weight_usage,0,0.0,Clean,Complete telemetry record

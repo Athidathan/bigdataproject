@@ -1,0 +1,197 @@
+\chapter{Time-ordered replay for resource reservations}
+\label{chap:endsem-policy}
+
+\section{From retrospective slack to a replay}
+
+The midsemester simulation estimated the value of reclaiming half the
+observed slack in 12,298 tasks flagged for low CPU or RAM
+utilization~\cite{midsem}.
+It used each flagged task's full-history mean usage and a task-level
+request summary, producing estimates of 18.9\% of aggregate CPU requests
+and 23.6\% of aggregate RAM requests. These estimates motivate the
+end-semester question of how much reservation a scheduler could release
+using only information available when it acts. The replay moves the
+unit of analysis to a task usage window. It compares advice calculated
+at the beginning of that window with the observed usage after it ends.
+The result is a change in reservation over time, measured separately
+for CPU and RAM in normalized request-seconds~\cite{trace,borg}.
+
+\section{Active placement and temporal alignment}
+
+A usage window belongs to a task identified by collection and instance,
+and its start time distinguishes it from the task's other retained
+windows. Preparation first
+canonicalizes duplicate telemetry records and removes invalid or
+overlapping intervals. For each remaining window it looks up the most
+recent task-event timestamp at or before the start. The latest event
+group must contain \texttt{SCHEDULE} or \texttt{UPDATE\_RUNNING} and
+cannot include an eviction or terminal event. When active rows record
+a machine, the recorded machine must be unambiguous and equal the
+telemetry host. CPU and RAM require a positive, unambiguous request
+value at that timestamp. An event strictly inside a window makes it
+ineligible because the usage average could span two request or
+placement states. An event at the start takes effect before the window,
+and an event at its end can affect the following window.
+
+The active-state requirement corrects a defect observed during the
+independent audit. Carrying forward the latest positive request alone
+matched some usage windows to a request reported at teardown.
+In the revised sample audit of 513 tasks, 11,401 retained windows
+matched an independent reconstruction from the raw records. The same
+check identified 1,282 otherwise eligible windows after teardown,
+66 without an active event, and five with a placement disagreement.
+These sample counts establish that each exclusion was exercised.
+Of 920,439 raw usage rows, 892,676 pass interval checks and 720,970
+remain after active-state, request, interval-stability, and split checks.
+The chronological train, validation and test periods contain 430,045,
+146,533 and 144,392 windows. Usable history resets at gaps, changes in
+machine or execution episode, and split boundaries. The training period
+establishes the earlier cohort, while the replay policy estimates demand
+directly from observed history. Search uses validation, and the choice
+is frozen before test.
+
+\section{Advice, savings and coverage}
+
+For resource \(r\in\{\mathrm{CPU},\mathrm{RAM}\}\), write \(q_{tr}\) for
+the original request, \(u_{tr}\) for observed average usage and \(d_t\)
+for duration in seconds at window \(t\). Given lookback \(L\),
+percentile \(p\) and headroom \(h_r\) as a fraction, the policy
+recommends
+\begin{equation}
+a_{tr}=
+\begin{cases}
+q_{tr}, & \text{fewer than \(L\) contiguous prior windows},\\
+\min\!\left\{q_{tr},(1+h_r)\,Q_p(u_{t-L,r},\ldots,u_{t-1,r})\right\},
+ & \text{otherwise}.
+\end{cases}
+\label{eq:policy-advice}
+\end{equation}
+\noindent The percentile uses linear interpolation between order
+statistics. History is available only after the previous window has
+ended. The cap makes this a reservation-reduction policy. The warm-up
+fallback preserves the existing request and keeps early or short
+episodes in every denominator. Each control is evaluated on the
+identical windows. The original policy retains \(q_{tr}\), the fixed
+cut uses \(0.75q_{tr}\), and the fixed trailing control uses six
+windows, the 95th percentile and 25\% headroom for both resources.
+
+The resource-specific savings fraction and exceedance rate for a
+cohort of \(N\) windows are
+\begin{align}
+S_r(a)
+ &= \frac{\sum_t d_t(q_{tr}-a_{tr})}{\sum_t d_tq_{tr}},
+ &
+E_r(a) &= \frac{1}{N}\sum_t \mathbf{1}\{u_{tr}>a_{tr}\},\\
+J(a) &= \frac{S_{\mathrm{CPU}}(a)+S_{\mathrm{RAM}}(a)}{2},
+ &
+E_r(a)-E_r(q)&\leq 0.01 \qquad\text{for each }r.
+\label{eq:replay-objective}
+\end{align}
+\noindent Each resource has its own request-second denominator, so the
+averaged objective gives equal weight to the two percentage savings.
+Feasibility permits at most one percentage point of extra exceedance
+per resource over the original request. The rate counts windows, and
+the supplementary duration-weighted rate weights each exceedance
+indicator by \(d_t\). Severity is summarized by the size of positive
+overages and their duration-weighted sum. These measures distinguish
+the frequency of exceedance, its size, and the time it occupies.
+
+\section{Genetic search and the exhaustive check}
+
+The chromosome contains four two-bit fields for the lookback
+(3, 6, 12 or 24 windows), percentile (75, 85, 95 or 100), and headroom
+for each resource (0\%, 10\%, 25\% or 50\%). This gives 256 candidate
+policies. Spark scored them on validation in one batch. The genetic
+algorithm~\cite{holland} used 24 individuals, 20 generations,
+three-way tournament selection, single-point crossover with probability
+0.8, independent bit mutation with probability \(1/8\), and one elite.
+Candidates rank first by constraint violation and then by savings
+objective. Combined exceedance counts and chromosome order resolve
+ties. Each seeded run consults the validation score for chromosomes
+it visits. Exhaustive selection reads the same score table, so the
+comparison isolates search decisions and objective gaps.
+
+Validation produced 127 feasible candidates. Seed 42 visited
+128 distinct codes and chose code 74 with objective 0.331297.
+Seeds 43 and 44 visited 126 and 166 distinct codes and both chose
+code 101, with objective 0.340527, the exhaustive optimum.
+Code 101 is \(01\,10\,01\,01\) in field order. It specifies six
+windows, the 95th percentile, and 10\% headroom for both CPU and RAM.
+Validation savings were 37.71\% for CPU and 30.39\% for RAM, with
+additional exceedance of 0.566 and 0.770 percentage points. These
+scores determined selection. The test was used once for evaluation.
+
+\section{Held-out savings and their sensitivity}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Held-out replay on 144,392 active, aligned windows.
+Savings are percent of original request-seconds. Exceedance and
+warm-up percentages use the number of windows.}
+\label{tab:held-out-replay}
+\begin{tabularx}{\textwidth}{@{}Xrrrrrl@{}}
+\toprule
+Policy & CPU saved & RAM saved & CPU exceeds & RAM exceeds
+  & Warm-up & Feasible \\
+\midrule
+Original request       & 0.00\%  & 0.00\%  & 39.09\% & 1.68\% & 0.00\%  & Yes \\
+Fixed 75\% of request  & 25.00\% & 25.00\% & 54.38\% & 8.53\% & 0.00\%  & No \\
+Trailing P95, 25\%     & 4.56\%  & 13.33\% & 39.20\% & 1.70\% & 76.08\% & Yes \\
+GA-selected policy     & 4.79\%  & 15.52\% & 39.33\% & 1.74\% & 76.08\% & Yes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In Table~\ref{tab:held-out-replay}, the selected policy released 18,589.43 normalized CPU request-seconds
+and 20,894.97 normalized RAM request-seconds, with 356 additional CPU
+exceedances and 80 additional RAM exceedances. The increases of 0.247
+and 0.055 percentage points satisfy the constraints. The fixed cut
+released 25\% on each resource, with exceedance increases of 15.298
+and 6.851 points. The fixed trailing control met both limits and released
+slightly less CPU and 2.18 percentage points less RAM than code 101.
+This comparison holds lookback and percentile constant between trailing
+policies, so the selected headroom accounts for the different advice.
+
+Warm-up affected 28.89\% of validation and 76.08\% of test windows
+for code 101. On test, the 109,847 warm-up windows also account for
+66.98\% of observed duration. Savings consequently depend on the
+availability and distribution of eligible history as well as demand
+and original requests. For a duration-weighted view, code 101 raised
+exceedance by 0.200 points for CPU and 0.078 points for RAM. The largest
+test CPU overage remained 0.152405 normalized units, while the largest
+RAM overage rose from 0.001564 to 0.002400. The positive means were
+0.004196 for CPU and 0.000394 for RAM. Tail overages are a separate
+measure from the frequency constraint.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.83\textwidth]{figures/task_timeline.png}
+\caption{First 80 test windows of collection 394036248973, instance 0,
+episode 3, chosen from the episode with the most retained test windows.
+The two trailing policies retain the original request during the first
+six windows, then update from completed usage. Measurements and advice
+use normalized trace units.}
+\label{fig:reservation-timeline}
+\end{figure}
+
+Figure~\ref{fig:reservation-timeline} gives an example of the warm-up
+rule and how advice responds after changes in observed demand. It
+illustrates an episode long enough to supply lookback history. The
+aggregate comparison counts all eligible later windows, including those
+with short histories. Eligibility uses completed records to identify
+stable windows, and advice within those windows uses only earlier
+observations and the request known at their start. The replay assumes
+fixed observed demand after recommendations change reservations.
+Window averages can hide short peaks. An exceedance measures demand
+above a reservation, and its operational effect depends on resource
+enforcement and available host capacity. The measured savings are
+therefore reservation reductions under the replay assumptions.
+A separate placement and workload-response study would be needed to
+estimate physical capacity released or effects on applications.
+
+The independent audit recomputed every validation score and held-out
+policy result from the final window table, repeated the three seeded
+search paths, and matched the selected-policy timeline. The validation
+scores, generation histories, and test replay metrics are available in
+\path{endsem_results/optimization/}.

@@ -1,0 +1,315 @@
+{
+  "association": {
+    "baskets": 25746,
+    "capped_counts_by_length": {
+      "10%": {
+        "1": 20,
+        "2": 115,
+        "3": 343
+      },
+      "5%": {
+        "1": 24,
+        "2": 154,
+        "3": 446
+      },
+      "2%": {
+        "1": 26,
+        "2": 232,
+        "3": 846
+      },
+      "1%": {
+        "1": 30,
+        "2": 274,
+        "3": 1156
+      }
+    },
+    "uncapped_10pct": 3113,
+    "closed_10pct": 1368,
+    "maximal_10pct": 17,
+    "rule_counts": {
+      "antecedent": 3998,
+      "consequent": 19081,
+      "joint": 3980
+    },
+    "rule_lift": 1.3432254621100184
+  },
+  "jobs": {
+    "eligible_before_boundary_purge": 23430,
+    "boundary_purges": 36,
+    "split_and_outcomes": {
+      "train": {
+        "KILL": 9153,
+        "FINISH": 4803,
+        "FAIL": 76
+      },
+      "validation": {
+        "KILL": 4301,
+        "FINISH": 356,
+        "FAIL": 17
+      },
+      "test": {
+        "KILL": 4268,
+        "FINISH": 340,
+        "FAIL": 80
+      }
+    },
+    "unseen_test_jobs": 14
+  },
+  "asof": {
+    "tasks": 513,
+    "sampled_tasks_with_retained_windows": 385,
+    "rejected_teardown": 1282,
+    "matched_windows": 11401,
+    "rejected_missing_active_event": 66,
+    "rejected_placement_disagreement": 5,
+    "rejected_teardown_asof_examples": [
+      [
+        375076853217,
+        0,
+        26335000000,
+        26334429414,
+        [
+          7
+        ]
+      ],
+      [
+        375076853217,
+        0,
+        26337000000,
+        26334429414,
+        [
+          7
+        ]
+      ],
+      [
+        375076853217,
+        0,
+        26338000000,
+        26334429414,
+        [
+          7
+        ]
+      ],
+      [
+        375092304242,
+        7,
+        34032000000,
+        34030500254,
+        [
+          7
+        ]
+      ],
+      [
+        375092304242,
+        7,
+        34034000000,
+        34030500254,
+        [
+          7
+        ]
+      ]
+    ]
+  },
+  "classification": {
+    "selected_mlp": "MLP [8]",
+    "validation_mlp_macro_f1": {
+      "MLP [8]": 0.8292445326255016,
+      "MLP [16]": 0.827840110979558
+    },
+    "test_prediction_rows": 18752,
+    "test_metrics": {
+      "Gaussian NB": {
+        "confusion_matrix": [
+          [
+            277,
+            63
+          ],
+          [
+            237,
+            4111
+          ]
+        ],
+        "accuracy": 0.9360068259385665,
+        "macro_f1": 0.8067544699021186,
+        "specificity": 0.8147058823529412,
+        "roc_auc": 0.9591407814275664,
+        "pr_auc": 0.9466213098168743
+      },
+      "Gini tree": {
+        "confusion_matrix": [
+          [
+            208,
+            132
+          ],
+          [
+            115,
+            4233
+          ]
+        ],
+        "accuracy": 0.9473122866894198,
+        "macro_f1": 0.7995512677698189,
+        "specificity": 0.611764705882353,
+        "roc_auc": 0.9711216110179121,
+        "pr_auc": 0.9978091022020759
+      },
+      "MLP [8]": {
+        "confusion_matrix": [
+          [
+            241,
+            99
+          ],
+          [
+            124,
+            4224
+          ]
+        ],
+        "accuracy": 0.9524317406143344,
+        "macro_f1": 0.82898501649339,
+        "specificity": 0.7088235294117647,
+        "roc_auc": 0.976662021754424,
+        "pr_auc": 0.9982181224098363
+      },
+      "Majority": {
+        "confusion_matrix": [
+          [
+            0,
+            340
+          ],
+          [
+            0,
+            4348
+          ]
+        ],
+        "accuracy": 0.9274744027303754,
+        "macro_f1": 0.481186365648517,
+        "specificity": 0.0,
+        "roc_auc": 0.5,
+        "pr_auc": 0.9637372013651877
+      }
+    }
+  },
+  "clustering": {
+    "recomputed_profiles": 18047,
+    "validation_boundary_tied_profiles": 3533,
+    "tied_distinct_jobs": 1,
+    "tied_largest_job_count": 3533,
+    "tied_largest_job": 399365952283,
+    "validation_distinct_jobs": 4,
+    "test_distinct_jobs": 49,
+    "validation_largest_two_job_tasks": 916,
+    "test_largest_three_job_tasks": 6405,
+    "jobs_shared_between_validation_and_test": 1,
+    "selected_root_singleton_child": null,
+    "validation_silhouette": 0.8220715530530025,
+    "test_silhouette": 0.84081173827031,
+    "test_wssse": 14843.849005604277,
+    "test_sizes": [
+      3656,
+      0,
+      2252,
+      671
+    ]
+  },
+  "optimization": {
+    "validation_candidates": 256,
+    "feasible_candidates": 127,
+    "exhaustive_best": {
+      "name": "candidate_101",
+      "code": 101,
+      "feasible": true,
+      "objective": 0.340526540141686,
+      "exceeds": [
+        35045,
+        1142
+      ],
+      "savings": [
+        0.3771357147115651,
+        0.3039173655718069
+      ],
+      "excess_rates": [
+        0.005664253103396504,
+        0.007704749100885125
+      ]
+    },
+    "test_policies": [
+      {
+        "name": "original",
+        "code": null,
+        "feasible": true,
+        "objective": 0.0,
+        "exceeds": [
+          56436,
+          2429
+        ],
+        "savings": [
+          0.0,
+          0.0
+        ],
+        "excess_rates": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "fixed_75pct",
+        "code": null,
+        "feasible": false,
+        "objective": 0.25,
+        "exceeds": [
+          78525,
+          12322
+        ],
+        "savings": [
+          0.25,
+          0.25
+        ],
+        "excess_rates": [
+          0.15297938943985817,
+          0.06851487617042495
+        ]
+      },
+      {
+        "name": "fixed_trailing_p95",
+        "code": null,
+        "feasible": true,
+        "objective": 0.0894515709392193,
+        "exceeds": [
+          56598,
+          2448
+        ],
+        "savings": [
+          0.045554936463771734,
+          0.13334820541466685
+        ],
+        "excess_rates": [
+          0.0011219458141725302,
+          0.00013158623746467948
+        ]
+      },
+      {
+        "name": "ga_selected",
+        "code": 101,
+        "feasible": true,
+        "objective": 0.10156464578354717,
+        "exceeds": [
+          56792,
+          2509
+        ],
+        "savings": [
+          0.04794379945150961,
+          0.15518549211558472
+        ],
+        "excess_rates": [
+          0.002465510554601363,
+          0.0005540473156407557
+        ]
+      }
+    ]
+  },
+  "report": {
+    "combined_pages": 33,
+    "original_pages": 25,
+    "part_ii_pages": 8,
+    "identical_page_streams": 33
+  }
+}

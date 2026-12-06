@@ -1,0 +1,5 @@
+min_support,min_support_count,maximum_length,itemsets,singletons,pairs,triples,eclat_seconds,fp_growth_seconds,first_algorithm,identical_integer_supports,midsem_itemsets,midsem_checkpoint_match
+0.1,2575,3,478,20,115,343,20.6730936999993,2.1216066000015417,ECLAT,True,478,True
+0.05,1288,3,624,24,154,446,20.284875500001363,0.7811144999977842,FP-Growth,True,624,True
+0.02,515,3,1104,26,232,846,21.205957399997715,0.6318011000003025,ECLAT,True,1104,True
+0.01,258,3,1460,30,274,1156,20.464690100001462,0.5808574000002409,FP-Growth,True,1460,True

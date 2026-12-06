@@ -1,0 +1,9 @@
+{
+  "stage": "classification",
+  "elapsed_s": 53.92,
+  "python": "3.13.17",
+  "spark": "4.3.0",
+  "master": "local[4]",
+  "seed": 42,
+  "java": "17.0.10"
+}

@@ -1,0 +1,9 @@
+{
+  "stage": "optimization",
+  "elapsed_s": 55.32,
+  "python": "3.13.17",
+  "spark": "4.3.0",
+  "master": "local[4]",
+  "seed": 42,
+  "java": "17.0.10"
+}

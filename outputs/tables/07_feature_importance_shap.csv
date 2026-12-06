@@ -1,0 +1,14 @@
+Feature,Mean_Abs_SHAP,Mean_SHAP_Impact
+user_freq,3.7474,2.1987
+is_child_job,1.07,0.5596
+vertical_scaling,0.5679,0.3195
+scheduling_class,0.2742,-0.0024
+mean_req_cpus,0.271,-0.0754
+mean_req_mem,0.2555,0.1278
+priority,0.245,0.15
+task_count,0.2051,0.0627
+sched_delay_s,0.1628,0.0104
+scheduler,0.0453,-0.0219
+was_scheduled,0.0364,-0.0134
+was_queued,0.0201,-0.0149
+has_machine_limit,0.0156,-0.0101

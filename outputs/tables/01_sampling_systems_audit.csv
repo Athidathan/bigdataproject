@@ -1,0 +1,8 @@
+table_name,size_mb,row_count,grain,sampling_rate
+sampled_jobs.csv,0.85,25746,1 row per sampled job (sampling frame),1-in-200 (0.5% uniform hash sample)
+sampled_machine_ids.csv,0.1,9583,1 row per physical machine (sampling frame),All machines hosting sampled jobs
+collection_events_s.csv,10.31,102776,1 row per job state change event,"Complete history for 25,746 sampled jobs"
+instance_events_s.csv,484.6,5434867,1 row per task state change event,Complete task history for sampled jobs
+instance_usage_s.csv,103.48,920439,1 row per task per 5-minute usage window,"1-in-2,000 sub-sample (1,533 core jobs)"
+machine_events_s.csv,5.77,44489,1 row per machine capacity/state transition,Complete machine lifecycle for cluster nodes
+machine_attributes_s.csv,133.66,1640960,1 row per machine key-value attribute update,Complete attribute history for cluster nodes

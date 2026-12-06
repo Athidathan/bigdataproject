@@ -1,0 +1,35 @@
+{
+  "lead": {
+    "id": "/root",
+    "role": "architecture, contracts, preparation, orchestration, verification and report",
+    "model": "gpt-6.2-astra",
+    "requested_reasoning_effort": "high",
+    "runtime_reasoning_effort": "not independently exposed"
+  },
+  "native_subagents": [
+    {
+      "id": "/root/mining",
+      "role": "association and optimization",
+      "tool": "collaboration.spawn_agent",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "fork_turns": "none"
+    },
+    {
+      "id": "/root/models",
+      "role": "classification and clustering",
+      "tool": "collaboration.spawn_agent",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "fork_turns": "none"
+    },
+    {
+      "id": "/root/review",
+      "role": "independent methodological review",
+      "tool": "collaboration.spawn_agent",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "fork_turns": "none"
+    }
+  ]
+}

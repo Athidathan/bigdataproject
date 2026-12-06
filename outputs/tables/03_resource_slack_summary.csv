@@ -1,0 +1,4 @@
+Resource Dimension,Total Requested,Total Consumed,Stranded Slack,Slack % (Over-provisioned)
+CPU (Normalized GCU),420.28,171.58,248.7,59.18
+Memory (Normalized RAM),266.76,69.7,197.05,73.87
+Task Slack Hogs (<20% util),28509.0,12298.0,16211.0,43.14

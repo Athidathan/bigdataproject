@@ -1,0 +1,52 @@
+\chapter{Interpretation, limitations, and reproducibility}
+\label{ch:synthesis}
+\section{From a descriptive gap to a scheduling decision}
+The question that changed most over the semester was how to interpret unused reservation. At midsemester, each task contributed a maximum observed request and an average observed use. Subtracting the latter from the former identified a large gap, especially for memory. A scheduler faces a different decision. It must choose a resource reservation for an individual task at a particular instant using the history available by that instant. The end-semester replay changes the unit of evaluation from a full-history task summary to resource request-seconds on eligible task windows. Consequently the two estimates in Table~\ref{tab:claims} answer different questions.
+
+\begin{table}[htbp]\centering\small
+\caption{Interpreting the numerical claims across semesters. Each denominator defines the scope of the result.}\label{tab:claims}
+\begin{tabularx}{\linewidth}{@{}Xll@{}}\toprule
+Quantity and population & CPU & RAM\\\midrule
+Gap as a share of summed task requests in the historical telemetry table & 59.18\% & 73.87\%\\
+Retrospective half-slack estimate as a share of summed task requests & 18.9\% & 23.6\%\\
+Selected replay policy's held-out savings as a share of original request-seconds & 4.79\% & 15.52\%\\
+Increase in fraction of eligible test windows exceeding the reservation & 0.247 pp & 0.055 pp\\\bottomrule
+\end{tabularx}\end{table}
+
+To see the operational trade-off, compare the two simplest policies in the final replay. Using the original requests, average CPU demand already exceeded the request in 39.09\% of test windows. Cutting every CPU request by a quarter raised that fraction to 54.38\%. For RAM the corresponding values were 1.68\% and 8.53\%. The adaptive policy achieved smaller savings than the fixed cut but stayed within the additional one-percentage-point allowance for both resources. Its warm-up behavior matters: roughly three quarters of the test windows used the original reservation because six prior eligible measurements were unavailable. Workloads with fewer interruptions or longer episodes could therefore behave differently.
+
+The replay's result is strongest for RAM in this sample. Across the test windows the selected rule released approximately 20,895 normalized RAM request-seconds out of 134,645, and 18,589 normalized CPU request-seconds out of 387,734. These are two separate resource accounts. Adding the saved quantities together would mix CPU and memory units. Resource-seconds also do not give the number of additional jobs that fit concurrently on a particular machine. That estimate would require reconstructing simultaneous placements and their constraints.
+
+\section{What each mining method contributed}
+The association task acted as a controlled algorithm comparison. By retaining a fixed basket population and recovering every expected support count, we verified that the change in representation preserved the mining result. The uncapped comparison then demonstrated how the closed and maximal representations answer different query needs. The timing comparison also exposed a systems effect: a distributed Python implementation can spend more time starting work and transferring representations than a JVM implementation spends mining the same small population. Relative runtime is meaningful only with the execution details attached.
+
+The classifier addressed a decision at submission. The headline midsemester accuracy and the final macro-F1 should not be interpreted as a learning curve. The original job split allowed familiar submitters and used information accumulated across a job's history. The end-semester design retained six attributes observed at submission, kept future labels out of training, and tested on a later period with much higher cancellation prevalence. In that setting the MLP correctly identified 241 of 340 normal completions and 4,224 of 4,348 non-FINISH endings. Those two numbers explain both the model's practical value and the errors concealed by the overall accuracy.
+
+The clusters also illustrate why a single utilization cutoff can be insufficient for understanding task behavior. The clustering algorithm uses early use relative to requests and early variability in both resources. The full-history threshold can flag a task for CPU alone, RAM alone, or both. The cross-tabulation tests the overlap between the two descriptions. The clustering model was not used as an input to the genetic search. Treating the observed cluster differences as evidence that cluster-specific policies work would require a fresh validation comparison.
+
+\section{Sources of uncertainty}
+The sampling frame, the observation interval, and the definitions of the analytical rows all affect interpretation. The job sample has strong submitter concentration; only 14 jobs in the chronological test set had an unseen submitter. The cluster validation period contains tasks from four jobs, and many held-out tasks share a job with validation tasks. A test across unrelated submitters, services or trace cells would give a more demanding measure of transfer. The source does not identify what the anonymized applications actually do, so application-level causal explanations are limited.
+
+Telemetry filters address specific data-quality issues and change the target population. Some measurement intervals begin after teardown, others overlap an update, and some requests or placements cannot be resolved. The final policy evaluation concerns stable active placements for which the trace supplies enough information to align the window with a known request. The population includes many short episodes that receive the original request during warm-up. Extrapolating to jobs with missing telemetry, to transition periods, or to a production scheduler would require additional assumptions.
+
+Finally, changing reservations could change actual execution. A task might slow down under a tighter CPU limit or experience memory pressure during a brief peak. The replay holds observed demand fixed and evaluates window averages. It measures the specified reservation/exceedance trade-off; it does not estimate counterfactual completion time, throughput or incident rate.
+
+\section{How the results can be checked}
+The project keeps the original BigQuery CSVs, the midsemester feature tables, four shared end-semester Parquet products, and experiment-specific evidence files. Running \path{python -m endsem.run fixture} exercises the staged experiment on a small deterministic dataset. Running \path{python -m endsem.run full} rebuilds the full analytical products, executes the four experiments, and invokes the historical pipeline's report exporter. The accompanying LaTeX source typesets this integrated edition from the verified results and archived figures.
+
+\begin{table}[htbp]\centering\small
+\caption{Evidence for independent checks in the project workspace. Paths are relative to the project root.}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Evidence & Check supported\\\midrule
+\path{endsem_results/data/audit.json} & Confirm retained rows, chronological cutoffs and split sizes.\\
+\path{endsem_results/association/} & Compare integer supports, closed and maximal counts, and the outcome-rule operands.\\
+\path{endsem_results/classification/} & Recompute confusion counts and ranking metrics from held-out scores; inspect the individual prediction and its recorded features.\\
+\path{endsem_results/clustering/} & Recompute distances, silhouette, occupancy and flag counts from task assignments and centers.\\
+\path{endsem_results/optimization/} & Check all candidate settings, GA generations, held-out policy denominators and the illustrated task timeline.\\
+\path{endsem_results/review/} & Inspect the independent raw-data and metrics reconstruction performed for the final experimental run.\\\bottomrule
+\end{tabularx}\end{table}
+
+The independent review reproduced the 23,394-job classification cohort and all 18,752 held-out prediction rows across the four reported models. It checked every early task profile and the selected clustering assignments. For replay, it independently scored the full validation grid, checked all four test policies, and reproduced the three seeded genetic-search paths. Input hashes, runtime versions, split counts and seeds are recorded in the project. These checks establish agreement between the saved results and the implemented experiments. The sampling and counterfactual limitations still apply.
+
+\section{Conclusion}
+The two semesters trace a path from workload description to a policy that can be evaluated at a stated decision time. Repeated job configurations supported exact frequent-pattern comparisons. Submission-time attributes provided predictive information about how a job would end, with cancellation accounting for much of the signal. For the scheduling question, the defensible result is specific: on the eligible held-out windows, a trailing 95th-percentile rule with six prior observations and 10\% headroom reduced CPU and RAM request-seconds while satisfying the prespecified exceedance budget. Replaying peak measurements, reconstructing physical machine occupancy, and measuring application response would be the next steps toward evaluating a deployable policy.

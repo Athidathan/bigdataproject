@@ -1,0 +1,5 @@
+min_support,min_support_pct,frequent_itemsets,apriori_time_s,fpgrowth_time_s,fpgrowth_speedup,identical_itemsets
+0.1,10.0%,478,0.531,0.216,2.5,True
+0.05,5.0%,624,0.705,0.187,3.8,True
+0.02,2.0%,1104,1.069,0.223,4.8,True
+0.01,1.0%,1460,1.226,0.239,5.1,True

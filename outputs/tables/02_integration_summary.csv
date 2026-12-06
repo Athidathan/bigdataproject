@@ -1,0 +1,3 @@
+Table,Rows,Distinct Jobs,Grain,Target Use Cases
+Job-Level Table,25746,25746,1 row per job,"RQ2 Apriori/FP-Growth, RQ3 Reliability"
+Task-Level Table,28509,1533,1 row per task attempt,"RQ1 Slack Analysis, RQ3 Slack Hog ML, RQ4 Prescriptive"

@@ -1,0 +1,2 @@
+antecedent,consequent,basket_count,joint_count,antecedent_count,consequent_count,support,confidence,consequent_prevalence,lift
+"[""CPUReq=HighCPU"", ""MemReq=MedMem""]",Outcome=KILL,25746,3980,3998,19081,0.15458712032937155,0.9954977488744372,0.7411248349258137,1.3432254621100184

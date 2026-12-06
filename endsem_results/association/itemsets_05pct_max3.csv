@@ -1,0 +1,625 @@
+items,length,support_count,support
+"[""AutoScale=CONSTRAINED""]",1,17367,0.6745513866231647
+"[""AutoScale=FULLY_AUTOMATED""]",1,6753,0.2622931717548357
+"[""AutoScale=OFF""]",1,1626,0.06315544162199953
+"[""CPUReq=HighCPU""]",1,8582,0.3333333333333333
+"[""CPUReq=LowCPU""]",1,8582,0.3333333333333333
+"[""CPUReq=MedCPU""]",1,8582,0.3333333333333333
+"[""Fleet=SingleTask""]",1,20109,0.7810533675134002
+"[""Fleet=SmallFleet""]",1,4466,0.17346383904295812
+"[""Hierarchy=Child""]",1,16704,0.648799813563272
+"[""Hierarchy=Root""]",1,9042,0.351200186436728
+"[""Limit=NoLimit""]",1,25647,0.9961547424842694
+"[""MemReq=HighMem""]",1,8582,0.3333333333333333
+"[""MemReq=LowMem""]",1,8582,0.3333333333333333
+"[""MemReq=MedMem""]",1,8582,0.3333333333333333
+"[""Outcome=FINISH""]",1,6323,0.2455915482016624
+"[""Outcome=KILL""]",1,19081,0.7411248349258137
+"[""SchedClass=0""]",1,5301,0.20589606152412024
+"[""SchedClass=1""]",1,16436,0.6383904295812942
+"[""SchedClass=2""]",1,2228,0.08653771459644216
+"[""SchedClass=3""]",1,1781,0.0691757942981434
+"[""Scheduler=Batch""]",1,2832,0.10999766954089955
+"[""Scheduler=Default""]",1,22914,0.8900023304591005
+"[""Tier=Best_Effort_Batch""]",1,2353,0.09139283772236464
+"[""Tier=Production""]",1,21984,0.8538802144022373
+"[""AutoScale=CONSTRAINED"", ""CPUReq=HighCPU""]",2,8380,0.3254874543618426
+"[""AutoScale=CONSTRAINED"", ""CPUReq=LowCPU""]",2,1964,0.07628369455449391
+"[""AutoScale=CONSTRAINED"", ""CPUReq=MedCPU""]",2,7023,0.27278023770682824
+"[""AutoScale=CONSTRAINED"", ""Fleet=SingleTask""]",2,12713,0.4937854423988192
+"[""AutoScale=CONSTRAINED"", ""Fleet=SmallFleet""]",2,3766,0.14627514953779228
+"[""AutoScale=CONSTRAINED"", ""Hierarchy=Child""]",2,15665,0.6084440301406043
+"[""AutoScale=CONSTRAINED"", ""Hierarchy=Root""]",2,1702,0.0661073564825604
+"[""AutoScale=CONSTRAINED"", ""Limit=NoLimit""]",2,17339,0.6734638390429581
+"[""AutoScale=CONSTRAINED"", ""MemReq=HighMem""]",2,7163,0.27821797560786143
+"[""AutoScale=CONSTRAINED"", ""MemReq=LowMem""]",2,2649,0.10288976928454906
+"[""AutoScale=CONSTRAINED"", ""MemReq=MedMem""]",2,7555,0.29344364173075427
+"[""AutoScale=CONSTRAINED"", ""Outcome=KILL""]",2,16452,0.6390118853414123
+"[""AutoScale=CONSTRAINED"", ""SchedClass=1""]",2,15497,0.6019187446593646
+"[""AutoScale=CONSTRAINED"", ""Scheduler=Batch""]",2,1310,0.05088169035966752
+"[""AutoScale=CONSTRAINED"", ""Scheduler=Default""]",2,16057,0.6236696962634972
+"[""AutoScale=CONSTRAINED"", ""Tier=Production""]",2,15778,0.6128330614464382
+"[""AutoScale=FULLY_AUTOMATED"", ""CPUReq=LowCPU""]",2,5870,0.22799658199331935
+"[""AutoScale=FULLY_AUTOMATED"", ""Fleet=SingleTask""]",2,6110,0.2373184183950905
+"[""AutoScale=FULLY_AUTOMATED"", ""Hierarchy=Root""]",2,5795,0.22508350811776587
+"[""AutoScale=FULLY_AUTOMATED"", ""Limit=NoLimit""]",2,6726,0.26124446515963645
+"[""AutoScale=FULLY_AUTOMATED"", ""MemReq=LowMem""]",2,5117,0.19874932028276238
+"[""AutoScale=FULLY_AUTOMATED"", ""Outcome=FINISH""]",2,4779,0.185621067350268
+"[""AutoScale=FULLY_AUTOMATED"", ""Outcome=KILL""]",2,1832,0.07115668453351977
+"[""AutoScale=FULLY_AUTOMATED"", ""SchedClass=0""]",2,4287,0.16651130272663714
+"[""AutoScale=FULLY_AUTOMATED"", ""SchedClass=2""]",2,1392,0.05406665113027266
+"[""AutoScale=FULLY_AUTOMATED"", ""Scheduler=Batch""]",2,1446,0.05616406432067117
+"[""AutoScale=FULLY_AUTOMATED"", ""Scheduler=Default""]",2,5307,0.20612910743416454
+"[""AutoScale=FULLY_AUTOMATED"", ""Tier=Production""]",2,4783,0.18577643129029753
+"[""AutoScale=OFF"", ""Hierarchy=Root""]",2,1545,0.06000932183640177
+"[""AutoScale=OFF"", ""Limit=NoLimit""]",2,1582,0.06144643828167482
+"[""AutoScale=OFF"", ""Scheduler=Default""]",2,1550,0.06020352676143867
+"[""AutoScale=OFF"", ""Tier=Production""]",2,1423,0.05527072166550144
+"[""CPUReq=HighCPU"", ""Fleet=SingleTask""]",2,6126,0.23793987415520856
+"[""CPUReq=HighCPU"", ""Fleet=SmallFleet""]",2,2421,0.09403402470286647
+"[""CPUReq=HighCPU"", ""Hierarchy=Child""]",2,8324,0.32331235920142937
+"[""CPUReq=HighCPU"", ""Limit=NoLimit""]",2,8554,0.3322457857531267
+"[""CPUReq=HighCPU"", ""MemReq=HighMem""]",2,4033,0.15664569253476268
+"[""CPUReq=HighCPU"", ""MemReq=MedMem""]",2,3998,0.15528625805950438
+"[""CPUReq=HighCPU"", ""Outcome=KILL""]",2,8446,0.3280509593723297
+"[""CPUReq=HighCPU"", ""SchedClass=1""]",2,8356,0.3245552707216655
+"[""CPUReq=HighCPU"", ""Scheduler=Default""]",2,8514,0.3306921463528315
+"[""CPUReq=HighCPU"", ""Tier=Production""]",2,8496,0.32999300862269865
+"[""CPUReq=LowCPU"", ""Fleet=SingleTask""]",2,6881,0.2672648178357803
+"[""CPUReq=LowCPU"", ""Hierarchy=Child""]",2,1422,0.055231880680494054
+"[""CPUReq=LowCPU"", ""Hierarchy=Root""]",2,7160,0.27810145265283925
+"[""CPUReq=LowCPU"", ""Limit=NoLimit""]",2,8532,0.33139128408296437
+"[""CPUReq=LowCPU"", ""MemReq=LowMem""]",2,6316,0.24531966130661073
+"[""CPUReq=LowCPU"", ""Outcome=FINISH""]",2,5053,0.19626349724229006
+"[""CPUReq=LowCPU"", ""Outcome=KILL""]",2,3354,0.1302726637147518
+"[""CPUReq=LowCPU"", ""SchedClass=0""]",2,4876,0.18938864289598384
+"[""CPUReq=LowCPU"", ""SchedClass=1""]",2,1485,0.057678862735958986
+"[""CPUReq=LowCPU"", ""Scheduler=Batch""]",2,1797,0.06979725005826148
+"[""CPUReq=LowCPU"", ""Scheduler=Default""]",2,6785,0.26353608327507183
+"[""CPUReq=LowCPU"", ""Tier=Best_Effort_Batch""]",2,1451,0.056358269245708074
+"[""CPUReq=LowCPU"", ""Tier=Production""]",2,6123,0.23782335120018644
+"[""CPUReq=MedCPU"", ""Fleet=SingleTask""]",2,7102,0.27584867552241127
+"[""CPUReq=MedCPU"", ""Hierarchy=Child""]",2,6958,0.27025557368134856
+"[""CPUReq=MedCPU"", ""Hierarchy=Root""]",2,1624,0.06307775965198477
+"[""CPUReq=MedCPU"", ""Limit=NoLimit""]",2,8561,0.33251767264817833
+"[""CPUReq=MedCPU"", ""MemReq=HighMem""]",2,3275,0.1272042258991688
+"[""CPUReq=MedCPU"", ""MemReq=LowMem""]",2,1715,0.06661228928765633
+"[""CPUReq=MedCPU"", ""MemReq=MedMem""]",2,3592,0.1395168181465082
+"[""CPUReq=MedCPU"", ""Outcome=KILL""]",2,7281,0.28280121183873225
+"[""CPUReq=MedCPU"", ""SchedClass=1""]",2,6595,0.2561562961236697
+"[""CPUReq=MedCPU"", ""Scheduler=Default""]",2,7615,0.2957741008311971
+"[""CPUReq=MedCPU"", ""Tier=Production""]",2,7365,0.28606385457935213
+"[""Fleet=SingleTask"", ""Hierarchy=Child""]",2,12192,0.47354928920997436
+"[""Fleet=SingleTask"", ""Hierarchy=Root""]",2,7917,0.3075040783034258
+"[""Fleet=SingleTask"", ""Limit=NoLimit""]",2,20053,0.7788782723529869
+"[""Fleet=SingleTask"", ""MemReq=HighMem""]",2,5938,0.23063776897382118
+"[""Fleet=SingleTask"", ""MemReq=LowMem""]",2,7349,0.28544239881923406
+"[""Fleet=SingleTask"", ""MemReq=MedMem""]",2,6822,0.2649731997203449
+"[""Fleet=SingleTask"", ""Outcome=FINISH""]",2,5968,0.23180299852404257
+"[""Fleet=SingleTask"", ""Outcome=KILL""]",2,13906,0.5401227375126233
+"[""Fleet=SingleTask"", ""SchedClass=0""]",2,4286,0.16647246174162977
+"[""Fleet=SingleTask"", ""SchedClass=1""]",2,12382,0.48092907636137655
+"[""Fleet=SingleTask"", ""SchedClass=2""]",2,2071,0.08043967995028353
+"[""Fleet=SingleTask"", ""SchedClass=3""]",2,1370,0.05321214946011031
+"[""Fleet=SingleTask"", ""Scheduler=Batch""]",2,1776,0.0689815893731065
+"[""Fleet=SingleTask"", ""Scheduler=Default""]",2,18333,0.7120717781402937
+"[""Fleet=SingleTask"", ""Tier=Best_Effort_Batch""]",2,1453,0.056435951215722834
+"[""Fleet=SingleTask"", ""Tier=Production""]",2,17632,0.6848442476501204
+"[""Fleet=SmallFleet"", ""Hierarchy=Child""]",2,3696,0.14355628058727568
+"[""Fleet=SmallFleet"", ""Limit=NoLimit""]",2,4441,0.17249281441777364
+"[""Fleet=SmallFleet"", ""MemReq=HighMem""]",2,2134,0.08288666200574847
+"[""Fleet=SmallFleet"", ""MemReq=MedMem""]",2,1547,0.06008700380641653
+"[""Fleet=SmallFleet"", ""Outcome=KILL""]",2,4226,0.16414200264118697
+"[""Fleet=SmallFleet"", ""SchedClass=1""]",2,3614,0.14037131981667056
+"[""Fleet=SmallFleet"", ""Scheduler=Default""]",2,4226,0.16414200264118697
+"[""Fleet=SmallFleet"", ""Tier=Production""]",2,4065,0.15788860405499883
+"[""Hierarchy=Child"", ""Limit=NoLimit""]",2,16695,0.6484502446982056
+"[""Hierarchy=Child"", ""MemReq=HighMem""]",2,6900,0.2680027965509205
+"[""Hierarchy=Child"", ""MemReq=LowMem""]",2,2219,0.08618814573137575
+"[""Hierarchy=Child"", ""MemReq=MedMem""]",2,7585,0.2946088712809757
+"[""Hierarchy=Child"", ""Outcome=KILL""]",2,16085,0.6247572438437039
+"[""Hierarchy=Child"", ""SchedClass=1""]",2,15179,0.5895673114270178
+"[""Hierarchy=Child"", ""Scheduler=Batch""]",2,1774,0.06890390740309174
+"[""Hierarchy=Child"", ""Scheduler=Default""]",2,14930,0.5798959061601803
+"[""Hierarchy=Child"", ""Tier=Best_Effort_Batch""]",2,1434,0.055697972500582615
+"[""Hierarchy=Child"", ""Tier=Production""]",2,14728,0.5720500271886895
+"[""Hierarchy=Root"", ""Limit=NoLimit""]",2,8952,0.3477044977860639
+"[""Hierarchy=Root"", ""MemReq=HighMem""]",2,1682,0.0653305367824128
+"[""Hierarchy=Root"", ""MemReq=LowMem""]",2,6363,0.24714518760195758
+"[""Hierarchy=Root"", ""Outcome=FINISH""]",2,5826,0.22628757865299465
+"[""Hierarchy=Root"", ""Outcome=KILL""]",2,2996,0.11636759108210984
+"[""Hierarchy=Root"", ""SchedClass=0""]",2,4607,0.17894041792899867
+"[""Hierarchy=Root"", ""SchedClass=2""]",2,1398,0.054299697040316945
+"[""Hierarchy=Root"", ""SchedClass=3""]",2,1780,0.06913695331313602
+"[""Hierarchy=Root"", ""Scheduler=Default""]",2,7984,0.3101064242989202
+"[""Hierarchy=Root"", ""Tier=Production""]",2,7256,0.28183018721354774
+"[""Limit=NoLimit"", ""MemReq=HighMem""]",2,8548,0.33201273984308244
+"[""Limit=NoLimit"", ""MemReq=LowMem""]",2,8531,0.331352443097957
+"[""Limit=NoLimit"", ""MemReq=MedMem""]",2,8568,0.33278955954323003
+"[""Limit=NoLimit"", ""Outcome=FINISH""]",2,6308,0.2450089334265517
+"[""Limit=NoLimit"", ""Outcome=KILL""]",2,19003,0.7380952380952381
+"[""Limit=NoLimit"", ""SchedClass=0""]",2,5283,0.2051969237939874
+"[""Limit=NoLimit"", ""SchedClass=1""]",2,16407,0.6372640410160801
+"[""Limit=NoLimit"", ""SchedClass=2""]",2,2219,0.08618814573137575
+"[""Limit=NoLimit"", ""SchedClass=3""]",2,1738,0.06750563194282606
+"[""Limit=NoLimit"", ""Scheduler=Batch""]",2,2811,0.10918200885574458
+"[""Limit=NoLimit"", ""Scheduler=Default""]",2,22836,0.8869727336285248
+"[""Limit=NoLimit"", ""Tier=Best_Effort_Batch""]",2,2332,0.09057717703720966
+"[""Limit=NoLimit"", ""Tier=Production""]",2,21921,0.8514332323467723
+"[""MemReq=HighMem"", ""Outcome=KILL""]",2,7530,0.2924726171055698
+"[""MemReq=HighMem"", ""SchedClass=1""]",2,6607,0.25662238794375825
+"[""MemReq=HighMem"", ""Scheduler=Default""]",2,7598,0.29511380408607163
+"[""MemReq=HighMem"", ""Tier=Production""]",2,7400,0.2874232890546104
+"[""MemReq=LowMem"", ""Outcome=FINISH""]",2,4650,0.180610580284316
+"[""MemReq=LowMem"", ""Outcome=KILL""]",2,3788,0.14712965120795463
+"[""MemReq=LowMem"", ""SchedClass=0""]",2,3904,0.15163520546881068
+"[""MemReq=LowMem"", ""SchedClass=1""]",2,2279,0.08851860483181853
+"[""MemReq=LowMem"", ""Scheduler=Default""]",2,7410,0.2878116989046842
+"[""MemReq=LowMem"", ""Tier=Production""]",2,6806,0.2643517439602268
+"[""MemReq=MedMem"", ""Outcome=KILL""]",2,7763,0.30152256661228927
+"[""MemReq=MedMem"", ""SchedClass=1""]",2,7550,0.2932494368057174
+"[""MemReq=MedMem"", ""Scheduler=Default""]",2,7906,0.3070768274683446
+"[""MemReq=MedMem"", ""Tier=Production""]",2,7778,0.3021051813874
+"[""Outcome=FINISH"", ""SchedClass=0""]",2,3847,0.14942126932339003
+"[""Outcome=FINISH"", ""Scheduler=Default""]",2,5290,0.20546881068903908
+"[""Outcome=FINISH"", ""Tier=Production""]",2,4847,0.18826225433076982
+"[""Outcome=KILL"", ""SchedClass=0""]",2,1393,0.05410549211528004
+"[""Outcome=KILL"", ""SchedClass=1""]",2,15456,0.600326264274062
+"[""Outcome=KILL"", ""Scheduler=Batch""]",2,1673,0.06498096791734638
+"[""Outcome=KILL"", ""Scheduler=Default""]",2,17408,0.6761438670084673
+"[""Outcome=KILL"", ""Tier=Best_Effort_Batch""]",2,1388,0.05391128719024314
+"[""Outcome=KILL"", ""Tier=Production""]",2,17002,0.6603744270954711
+"[""SchedClass=0"", ""Scheduler=Default""]",2,4493,0.17451254563815738
+"[""SchedClass=0"", ""Tier=Production""]",2,4351,0.16899712576710946
+"[""SchedClass=1"", ""Scheduler=Default""]",2,15651,0.607900256350501
+"[""SchedClass=1"", ""Tier=Production""]",2,15262,0.5927911131826303
+"[""SchedClass=3"", ""Scheduler=Default""]",2,1779,0.06909811232812864
+"[""SchedClass=3"", ""Tier=Production""]",2,1597,0.06202905305678552
+"[""Scheduler=Batch"", ""Tier=Best_Effort_Batch""]",2,2353,0.09139283772236464
+"[""Scheduler=Default"", ""Tier=Production""]",2,21984,0.8538802144022373
+"[""AutoScale=CONSTRAINED"", ""CPUReq=HighCPU"", ""Fleet=SingleTask""]",3,5977,0.232152567389109
+"[""AutoScale=CONSTRAINED"", ""CPUReq=HighCPU"", ""Fleet=SmallFleet""]",3,2376,0.09228618037753437
+"[""AutoScale=CONSTRAINED"", ""CPUReq=HighCPU"", ""Hierarchy=Child""]",3,8315,0.32296279033636294
+"[""AutoScale=CONSTRAINED"", ""CPUReq=HighCPU"", ""Limit=NoLimit""]",3,8380,0.3254874543618426
+"[""AutoScale=CONSTRAINED"", ""CPUReq=HighCPU"", ""MemReq=HighMem""]",3,3857,0.14980967917346383
+"[""AutoScale=CONSTRAINED"", ""CPUReq=HighCPU"", ""MemReq=MedMem""]",3,3988,0.1548978482094306
+"[""AutoScale=CONSTRAINED"", ""CPUReq=HighCPU"", ""Outcome=KILL""]",3,8286,0.3218364017711489
+"[""AutoScale=CONSTRAINED"", ""CPUReq=HighCPU"", ""SchedClass=1""]",3,8336,0.3237784510215179
+"[""AutoScale=CONSTRAINED"", ""CPUReq=HighCPU"", ""Scheduler=Default""]",3,8326,0.3233900411714441
+"[""AutoScale=CONSTRAINED"", ""CPUReq=HighCPU"", ""Tier=Production""]",3,8323,0.323273518216422
+"[""AutoScale=CONSTRAINED"", ""CPUReq=LowCPU"", ""Limit=NoLimit""]",3,1942,0.07542919288433154
+"[""AutoScale=CONSTRAINED"", ""CPUReq=LowCPU"", ""Outcome=KILL""]",3,1454,0.05647479220073021
+"[""AutoScale=CONSTRAINED"", ""CPUReq=MedCPU"", ""Fleet=SingleTask""]",3,5678,0.22053911287190242
+"[""AutoScale=CONSTRAINED"", ""CPUReq=MedCPU"", ""Hierarchy=Child""]",3,6577,0.2554571583935369
+"[""AutoScale=CONSTRAINED"", ""CPUReq=MedCPU"", ""Limit=NoLimit""]",3,7017,0.272547191796784
+"[""AutoScale=CONSTRAINED"", ""CPUReq=MedCPU"", ""MemReq=HighMem""]",3,2710,0.10525906936999922
+"[""AutoScale=CONSTRAINED"", ""CPUReq=MedCPU"", ""MemReq=MedMem""]",3,3243,0.12596131437893265
+"[""AutoScale=CONSTRAINED"", ""CPUReq=MedCPU"", ""Outcome=KILL""]",3,6712,0.2607006913695331
+"[""AutoScale=CONSTRAINED"", ""CPUReq=MedCPU"", ""SchedClass=1""]",3,6494,0.25223335663792434
+"[""AutoScale=CONSTRAINED"", ""CPUReq=MedCPU"", ""Scheduler=Default""]",3,6577,0.2554571583935369
+"[""AutoScale=CONSTRAINED"", ""CPUReq=MedCPU"", ""Tier=Production""]",3,6487,0.2519614697428727
+"[""AutoScale=CONSTRAINED"", ""Fleet=SingleTask"", ""Hierarchy=Child""]",3,11415,0.4433698438592403
+"[""AutoScale=CONSTRAINED"", ""Fleet=SingleTask"", ""Hierarchy=Root""]",3,1298,0.050415598539578964
+"[""AutoScale=CONSTRAINED"", ""Fleet=SingleTask"", ""Limit=NoLimit""]",3,12702,0.49335819156373806
+"[""AutoScale=CONSTRAINED"", ""Fleet=SingleTask"", ""MemReq=HighMem""]",3,4734,0.18387322302493592
+"[""AutoScale=CONSTRAINED"", ""Fleet=SingleTask"", ""MemReq=LowMem""]",3,2066,0.08024547502524663
+"[""AutoScale=CONSTRAINED"", ""Fleet=SingleTask"", ""MemReq=MedMem""]",3,5913,0.22966674434863668
+"[""AutoScale=CONSTRAINED"", ""Fleet=SingleTask"", ""Outcome=KILL""]",3,12058,0.46834459721898547
+"[""AutoScale=CONSTRAINED"", ""Fleet=SingleTask"", ""SchedClass=1""]",3,11510,0.4470597374349414
+"[""AutoScale=CONSTRAINED"", ""Fleet=SingleTask"", ""Scheduler=Default""]",3,12198,0.47378233512001866
+"[""AutoScale=CONSTRAINED"", ""Fleet=SingleTask"", ""Tier=Production""]",3,12016,0.4667132758486755
+"[""AutoScale=CONSTRAINED"", ""Fleet=SmallFleet"", ""Hierarchy=Child""]",3,3622,0.1406820476967296
+"[""AutoScale=CONSTRAINED"", ""Fleet=SmallFleet"", ""Limit=NoLimit""]",3,3764,0.14619746756777752
+"[""AutoScale=CONSTRAINED"", ""Fleet=SmallFleet"", ""MemReq=HighMem""]",3,1978,0.07682746834459722
+"[""AutoScale=CONSTRAINED"", ""Fleet=SmallFleet"", ""MemReq=MedMem""]",3,1477,0.05736813485589994
+"[""AutoScale=CONSTRAINED"", ""Fleet=SmallFleet"", ""Outcome=KILL""]",3,3692,0.14340091664724616
+"[""AutoScale=CONSTRAINED"", ""Fleet=SmallFleet"", ""SchedClass=1""]",3,3578,0.13897304435640487
+"[""AutoScale=CONSTRAINED"", ""Fleet=SmallFleet"", ""Scheduler=Default""]",3,3601,0.1398663870115746
+"[""AutoScale=CONSTRAINED"", ""Fleet=SmallFleet"", ""Tier=Production""]",3,3543,0.1376136098811466
+"[""AutoScale=CONSTRAINED"", ""Hierarchy=Child"", ""Limit=NoLimit""]",3,15663,0.6083663481705897
+"[""AutoScale=CONSTRAINED"", ""Hierarchy=Child"", ""MemReq=HighMem""]",3,6666,0.2589140060591937
+"[""AutoScale=CONSTRAINED"", ""Hierarchy=Child"", ""MemReq=LowMem""]",3,1660,0.06447603511225045
+"[""AutoScale=CONSTRAINED"", ""Hierarchy=Child"", ""MemReq=MedMem""]",3,7339,0.28505398896916023
+"[""AutoScale=CONSTRAINED"", ""Hierarchy=Child"", ""Outcome=KILL""]",3,15379,0.5973355084284937
+"[""AutoScale=CONSTRAINED"", ""Hierarchy=Child"", ""SchedClass=1""]",3,15043,0.5842849374660142
+"[""AutoScale=CONSTRAINED"", ""Hierarchy=Child"", ""Scheduler=Default""]",3,14787,0.5743416453041249
+"[""AutoScale=CONSTRAINED"", ""Hierarchy=Child"", ""Tier=Production""]",3,14657,0.5692923172531655
+"[""AutoScale=CONSTRAINED"", ""Hierarchy=Root"", ""Limit=NoLimit""]",3,1676,0.06509749087236852
+"[""AutoScale=CONSTRAINED"", ""Limit=NoLimit"", ""MemReq=HighMem""]",3,7162,0.27817913462285404
+"[""AutoScale=CONSTRAINED"", ""Limit=NoLimit"", ""MemReq=LowMem""]",3,2623,0.10187990367435718
+"[""AutoScale=CONSTRAINED"", ""Limit=NoLimit"", ""MemReq=MedMem""]",3,7554,0.29340480074574693
+"[""AutoScale=CONSTRAINED"", ""Limit=NoLimit"", ""Outcome=KILL""]",3,16439,0.6385069525363163
+"[""AutoScale=CONSTRAINED"", ""Limit=NoLimit"", ""SchedClass=1""]",3,15483,0.6013749708692613
+"[""AutoScale=CONSTRAINED"", ""Limit=NoLimit"", ""Scheduler=Batch""]",3,1307,0.05076516740464538
+"[""AutoScale=CONSTRAINED"", ""Limit=NoLimit"", ""Scheduler=Default""]",3,16032,0.6226986716383127
+"[""AutoScale=CONSTRAINED"", ""Limit=NoLimit"", ""Tier=Production""]",3,15753,0.6118620368212538
+"[""AutoScale=CONSTRAINED"", ""MemReq=HighMem"", ""Outcome=KILL""]",3,6762,0.2626427406199021
+"[""AutoScale=CONSTRAINED"", ""MemReq=HighMem"", ""SchedClass=1""]",3,6429,0.24970869261244466
+"[""AutoScale=CONSTRAINED"", ""MemReq=HighMem"", ""Scheduler=Default""]",3,6421,0.24939796473238562
+"[""AutoScale=CONSTRAINED"", ""MemReq=HighMem"", ""Tier=Production""]",3,6357,0.2469121416919133
+"[""AutoScale=CONSTRAINED"", ""MemReq=LowMem"", ""Outcome=KILL""]",3,2255,0.08758642119164142
+"[""AutoScale=CONSTRAINED"", ""MemReq=LowMem"", ""SchedClass=1""]",3,1670,0.06486444496232424
+"[""AutoScale=CONSTRAINED"", ""MemReq=LowMem"", ""Scheduler=Default""]",3,2336,0.09073254097723918
+"[""AutoScale=CONSTRAINED"", ""MemReq=LowMem"", ""Tier=Production""]",3,2146,0.08335275382583703
+"[""AutoScale=CONSTRAINED"", ""MemReq=MedMem"", ""Outcome=KILL""]",3,7435,0.2887827235298687
+"[""AutoScale=CONSTRAINED"", ""MemReq=MedMem"", ""SchedClass=1""]",3,7398,0.28734560708459567
+"[""AutoScale=CONSTRAINED"", ""MemReq=MedMem"", ""Scheduler=Default""]",3,7300,0.28353919055387244
+"[""AutoScale=CONSTRAINED"", ""MemReq=MedMem"", ""Tier=Production""]",3,7275,0.28256816592868794
+"[""AutoScale=CONSTRAINED"", ""Outcome=KILL"", ""SchedClass=1""]",3,15202,0.5904606540821875
+"[""AutoScale=CONSTRAINED"", ""Outcome=KILL"", ""Scheduler=Default""]",3,15602,0.6059970480851394
+"[""AutoScale=CONSTRAINED"", ""Outcome=KILL"", ""Tier=Production""]",3,15444,0.5998601724539734
+"[""AutoScale=CONSTRAINED"", ""SchedClass=1"", ""Scheduler=Default""]",3,14992,0.5823040472306378
+"[""AutoScale=CONSTRAINED"", ""SchedClass=1"", ""Tier=Production""]",3,14820,0.5756233978093684
+"[""AutoScale=CONSTRAINED"", ""Scheduler=Default"", ""Tier=Production""]",3,15778,0.6128330614464382
+"[""AutoScale=FULLY_AUTOMATED"", ""CPUReq=LowCPU"", ""Fleet=SingleTask""]",3,5267,0.20457546803386933
+"[""AutoScale=FULLY_AUTOMATED"", ""CPUReq=LowCPU"", ""Hierarchy=Root""]",3,5272,0.20476967295890625
+"[""AutoScale=FULLY_AUTOMATED"", ""CPUReq=LowCPU"", ""Limit=NoLimit""]",3,5852,0.22729744426318652
+"[""AutoScale=FULLY_AUTOMATED"", ""CPUReq=LowCPU"", ""MemReq=LowMem""]",3,4796,0.18628136409539345
+"[""AutoScale=FULLY_AUTOMATED"", ""CPUReq=LowCPU"", ""Outcome=FINISH""]",3,4155,0.161384292705663
+"[""AutoScale=FULLY_AUTOMATED"", ""CPUReq=LowCPU"", ""Outcome=KILL""]",3,1608,0.062456303891866696
+"[""AutoScale=FULLY_AUTOMATED"", ""CPUReq=LowCPU"", ""SchedClass=0""]",3,4091,0.15889846966519072
+"[""AutoScale=FULLY_AUTOMATED"", ""CPUReq=LowCPU"", ""Scheduler=Default""]",3,4930,0.19148605608638236
+"[""AutoScale=FULLY_AUTOMATED"", ""CPUReq=LowCPU"", ""Tier=Production""]",3,4540,0.17633807193350423
+"[""AutoScale=FULLY_AUTOMATED"", ""Fleet=SingleTask"", ""Hierarchy=Root""]",3,5370,0.20857608948962947
+"[""AutoScale=FULLY_AUTOMATED"", ""Fleet=SingleTask"", ""Limit=NoLimit""]",3,6090,0.2365415986949429
+"[""AutoScale=FULLY_AUTOMATED"", ""Fleet=SingleTask"", ""MemReq=LowMem""]",3,4611,0.1790957818690282
+"[""AutoScale=FULLY_AUTOMATED"", ""Fleet=SingleTask"", ""Outcome=FINISH""]",3,4729,0.183679018099899
+"[""AutoScale=FULLY_AUTOMATED"", ""Fleet=SingleTask"", ""SchedClass=0""]",3,3867,0.15019808902353762
+"[""AutoScale=FULLY_AUTOMATED"", ""Fleet=SingleTask"", ""SchedClass=2""]",3,1288,0.05002718868950517
+"[""AutoScale=FULLY_AUTOMATED"", ""Fleet=SingleTask"", ""Scheduler=Default""]",3,4892,0.1900100986561019
+"[""AutoScale=FULLY_AUTOMATED"", ""Fleet=SingleTask"", ""Tier=Production""]",3,4465,0.17342499805795075
+"[""AutoScale=FULLY_AUTOMATED"", ""Hierarchy=Root"", ""Limit=NoLimit""]",3,5775,0.22430668841761828
+"[""AutoScale=FULLY_AUTOMATED"", ""Hierarchy=Root"", ""MemReq=LowMem""]",3,4598,0.17859084906393227
+"[""AutoScale=FULLY_AUTOMATED"", ""Hierarchy=Root"", ""Outcome=FINISH""]",3,4476,0.17385224889303194
+"[""AutoScale=FULLY_AUTOMATED"", ""Hierarchy=Root"", ""SchedClass=0""]",3,4070,0.15808280898003574
+"[""AutoScale=FULLY_AUTOMATED"", ""Hierarchy=Root"", ""Scheduler=Default""]",3,5182,0.20127398430824206
+"[""AutoScale=FULLY_AUTOMATED"", ""Hierarchy=Root"", ""Tier=Production""]",3,4717,0.18321292627981045
+"[""AutoScale=FULLY_AUTOMATED"", ""Limit=NoLimit"", ""MemReq=LowMem""]",3,5095,0.19789481861260003
+"[""AutoScale=FULLY_AUTOMATED"", ""Limit=NoLimit"", ""Outcome=FINISH""]",3,4776,0.18550454439524586
+"[""AutoScale=FULLY_AUTOMATED"", ""Limit=NoLimit"", ""Outcome=KILL""]",3,1809,0.07026334187835004
+"[""AutoScale=FULLY_AUTOMATED"", ""Limit=NoLimit"", ""SchedClass=0""]",3,4279,0.1662005748465781
+"[""AutoScale=FULLY_AUTOMATED"", ""Limit=NoLimit"", ""SchedClass=2""]",3,1388,0.05391128719024314
+"[""AutoScale=FULLY_AUTOMATED"", ""Limit=NoLimit"", ""Scheduler=Batch""]",3,1428,0.05546492659053834
+"[""AutoScale=FULLY_AUTOMATED"", ""Limit=NoLimit"", ""Scheduler=Default""]",3,5298,0.2057795385690981
+"[""AutoScale=FULLY_AUTOMATED"", ""Limit=NoLimit"", ""Tier=Production""]",3,4774,0.1854268624252311
+"[""AutoScale=FULLY_AUTOMATED"", ""MemReq=LowMem"", ""Outcome=FINISH""]",3,3673,0.14266293793210597
+"[""AutoScale=FULLY_AUTOMATED"", ""MemReq=LowMem"", ""Outcome=KILL""]",3,1347,0.052318806804940575
+"[""AutoScale=FULLY_AUTOMATED"", ""MemReq=LowMem"", ""SchedClass=0""]",3,3569,0.13862347549133847
+"[""AutoScale=FULLY_AUTOMATED"", ""MemReq=LowMem"", ""Scheduler=Default""]",3,4296,0.16686087159170357
+"[""AutoScale=FULLY_AUTOMATED"", ""MemReq=LowMem"", ""Tier=Production""]",3,3939,0.15299463994406898
+"[""AutoScale=FULLY_AUTOMATED"", ""Outcome=FINISH"", ""SchedClass=0""]",3,3518,0.1366425852559621
+"[""AutoScale=FULLY_AUTOMATED"", ""Outcome=FINISH"", ""Scheduler=Default""]",3,4151,0.1612289287656335
+"[""AutoScale=FULLY_AUTOMATED"", ""Outcome=FINISH"", ""Tier=Production""]",3,3877,0.15058649887361145
+"[""AutoScale=FULLY_AUTOMATED"", ""SchedClass=0"", ""Scheduler=Default""]",3,4012,0.1558300318496077
+"[""AutoScale=FULLY_AUTOMATED"", ""SchedClass=0"", ""Tier=Production""]",3,3913,0.1519847743338771
+"[""AutoScale=FULLY_AUTOMATED"", ""Scheduler=Default"", ""Tier=Production""]",3,4783,0.18577643129029753
+"[""AutoScale=OFF"", ""Hierarchy=Root"", ""Limit=NoLimit""]",3,1501,0.05830031849607706
+"[""AutoScale=OFF"", ""Hierarchy=Root"", ""Scheduler=Default""]",3,1532,0.05950438903130583
+"[""AutoScale=OFF"", ""Hierarchy=Root"", ""Tier=Production""]",3,1418,0.055076516740464536
+"[""AutoScale=OFF"", ""Limit=NoLimit"", ""Scheduler=Default""]",3,1506,0.05849452342111396
+"[""AutoScale=OFF"", ""Limit=NoLimit"", ""Tier=Production""]",3,1394,0.05414433310028742
+"[""AutoScale=OFF"", ""Scheduler=Default"", ""Tier=Production""]",3,1423,0.05527072166550144
+"[""CPUReq=HighCPU"", ""Fleet=SingleTask"", ""Hierarchy=Child""]",3,5936,0.23056008700380642
+"[""CPUReq=HighCPU"", ""Fleet=SingleTask"", ""Limit=NoLimit""]",3,6116,0.23755146430513477
+"[""CPUReq=HighCPU"", ""Fleet=SingleTask"", ""MemReq=HighMem""]",3,2712,0.10533675134001398
+"[""CPUReq=HighCPU"", ""Fleet=SingleTask"", ""MemReq=MedMem""]",3,2957,0.11485279266682204
+"[""CPUReq=HighCPU"", ""Fleet=SingleTask"", ""Outcome=KILL""]",3,6013,0.23355084284937466
+"[""CPUReq=HighCPU"", ""Fleet=SingleTask"", ""SchedClass=1""]",3,5953,0.23122038374893186
+"[""CPUReq=HighCPU"", ""Fleet=SingleTask"", ""Scheduler=Default""]",3,6086,0.23638623475491338
+"[""CPUReq=HighCPU"", ""Fleet=SingleTask"", ""Tier=Production""]",3,6077,0.23603666588984695
+"[""CPUReq=HighCPU"", ""Fleet=SmallFleet"", ""Hierarchy=Child""]",3,2373,0.09216965742251224
+"[""CPUReq=HighCPU"", ""Fleet=SmallFleet"", ""Limit=NoLimit""]",3,2404,0.09337372795774102
+"[""CPUReq=HighCPU"", ""Fleet=SmallFleet"", ""MemReq=HighMem""]",3,1292,0.05018255262953469
+"[""CPUReq=HighCPU"", ""Fleet=SmallFleet"", ""Outcome=KILL""]",3,2406,0.09345140992775577
+"[""CPUReq=HighCPU"", ""Fleet=SmallFleet"", ""SchedClass=1""]",3,2375,0.092247339392527
+"[""CPUReq=HighCPU"", ""Fleet=SmallFleet"", ""Scheduler=Default""]",3,2417,0.09387866076283695
+"[""CPUReq=HighCPU"", ""Fleet=SmallFleet"", ""Tier=Production""]",3,2414,0.09376213780781481
+"[""CPUReq=HighCPU"", ""Hierarchy=Child"", ""Limit=NoLimit""]",3,8324,0.32331235920142937
+"[""CPUReq=HighCPU"", ""Hierarchy=Child"", ""MemReq=HighMem""]",3,3813,0.14810067583313913
+"[""CPUReq=HighCPU"", ""Hierarchy=Child"", ""MemReq=MedMem""]",3,3979,0.1545482793443642
+"[""CPUReq=HighCPU"", ""Hierarchy=Child"", ""Outcome=KILL""]",3,8261,0.3208653771459644
+"[""CPUReq=HighCPU"", ""Hierarchy=Child"", ""SchedClass=1""]",3,8309,0.32272974442631863
+"[""CPUReq=HighCPU"", ""Hierarchy=Child"", ""Scheduler=Default""]",3,8298,0.32230249359123747
+"[""CPUReq=HighCPU"", ""Hierarchy=Child"", ""Tier=Production""]",3,8298,0.32230249359123747
+"[""CPUReq=HighCPU"", ""Limit=NoLimit"", ""MemReq=HighMem""]",3,4005,0.15555814495455605
+"[""CPUReq=HighCPU"", ""Limit=NoLimit"", ""MemReq=MedMem""]",3,3998,0.15528625805950438
+"[""CPUReq=HighCPU"", ""Limit=NoLimit"", ""Outcome=KILL""]",3,8418,0.32696341179212307
+"[""CPUReq=HighCPU"", ""Limit=NoLimit"", ""SchedClass=1""]",3,8355,0.3245164297366581
+"[""CPUReq=HighCPU"", ""Limit=NoLimit"", ""Scheduler=Default""]",3,8487,0.3296434397576323
+"[""CPUReq=HighCPU"", ""Limit=NoLimit"", ""Tier=Production""]",3,8469,0.3289443020274994
+"[""CPUReq=HighCPU"", ""MemReq=HighMem"", ""Outcome=KILL""]",3,3932,0.15272275304901733
+"[""CPUReq=HighCPU"", ""MemReq=HighMem"", ""SchedClass=1""]",3,3846,0.14938242833838267
+"[""CPUReq=HighCPU"", ""MemReq=HighMem"", ""Scheduler=Default""]",3,3984,0.15474248426940107
+"[""CPUReq=HighCPU"", ""MemReq=HighMem"", ""Tier=Production""]",3,3975,0.15439291540433464
+"[""CPUReq=HighCPU"", ""MemReq=MedMem"", ""Outcome=KILL""]",3,3980,0.15458712032937155
+"[""CPUReq=HighCPU"", ""MemReq=MedMem"", ""SchedClass=1""]",3,3982,0.1546648022993863
+"[""CPUReq=HighCPU"", ""MemReq=MedMem"", ""Scheduler=Default""]",3,3989,0.15493668919443798
+"[""CPUReq=HighCPU"", ""MemReq=MedMem"", ""Tier=Production""]",3,3986,0.15482016623941583
+"[""CPUReq=HighCPU"", ""Outcome=KILL"", ""SchedClass=1""]",3,8290,0.32199176571117843
+"[""CPUReq=HighCPU"", ""Outcome=KILL"", ""Scheduler=Default""]",3,8411,0.3266915248970714
+"[""CPUReq=HighCPU"", ""Outcome=KILL"", ""Tier=Production""]",3,8410,0.32665268391206403
+"[""CPUReq=HighCPU"", ""SchedClass=1"", ""Scheduler=Default""]",3,8326,0.3233900411714441
+"[""CPUReq=HighCPU"", ""SchedClass=1"", ""Tier=Production""]",3,8326,0.3233900411714441
+"[""CPUReq=HighCPU"", ""Scheduler=Default"", ""Tier=Production""]",3,8496,0.32999300862269865
+"[""CPUReq=LowCPU"", ""Fleet=SingleTask"", ""Hierarchy=Root""]",3,6300,0.24469820554649266
+"[""CPUReq=LowCPU"", ""Fleet=SingleTask"", ""Limit=NoLimit""]",3,6849,0.2660219063155442
+"[""CPUReq=LowCPU"", ""Fleet=SingleTask"", ""MemReq=LowMem""]",3,5339,0.2073720189544007
+"[""CPUReq=LowCPU"", ""Fleet=SingleTask"", ""Outcome=FINISH""]",3,4708,0.18286335741474405
+"[""CPUReq=LowCPU"", ""Fleet=SingleTask"", ""Outcome=KILL""]",3,2049,0.07958517828012118
+"[""CPUReq=LowCPU"", ""Fleet=SingleTask"", ""SchedClass=0""]",3,3995,0.15516973510448226
+"[""CPUReq=LowCPU"", ""Fleet=SingleTask"", ""Scheduler=Default""]",3,5864,0.22776353608327507
+"[""CPUReq=LowCPU"", ""Fleet=SingleTask"", ""Tier=Production""]",3,5376,0.20880913539967375
+"[""CPUReq=LowCPU"", ""Hierarchy=Child"", ""Limit=NoLimit""]",3,1418,0.055076516740464536
+"[""CPUReq=LowCPU"", ""Hierarchy=Root"", ""Limit=NoLimit""]",3,7114,0.2763147673424998
+"[""CPUReq=LowCPU"", ""Hierarchy=Root"", ""MemReq=LowMem""]",3,5637,0.21894663248659987
+"[""CPUReq=LowCPU"", ""Hierarchy=Root"", ""Outcome=FINISH""]",3,4867,0.18903907403091744
+"[""CPUReq=LowCPU"", ""Hierarchy=Root"", ""Outcome=KILL""]",3,2151,0.08354695875087392
+"[""CPUReq=LowCPU"", ""Hierarchy=Root"", ""SchedClass=0""]",3,4299,0.1669773945467257
+"[""CPUReq=LowCPU"", ""Hierarchy=Root"", ""Scheduler=Default""]",3,6546,0.2542530878583081
+"[""CPUReq=LowCPU"", ""Hierarchy=Root"", ""Tier=Production""]",3,5990,0.23265750019420492
+"[""CPUReq=LowCPU"", ""Limit=NoLimit"", ""MemReq=LowMem""]",3,6276,0.24376602190631555
+"[""CPUReq=LowCPU"", ""Limit=NoLimit"", ""Outcome=FINISH""]",3,5040,0.19575856443719414
+"[""CPUReq=LowCPU"", ""Limit=NoLimit"", ""Outcome=KILL""]",3,3322,0.12902975219451565
+"[""CPUReq=LowCPU"", ""Limit=NoLimit"", ""SchedClass=0""]",3,4862,0.18884486910588053
+"[""CPUReq=LowCPU"", ""Limit=NoLimit"", ""SchedClass=1""]",3,1463,0.05682436106579663
+"[""CPUReq=LowCPU"", ""Limit=NoLimit"", ""Scheduler=Batch""]",3,1787,0.06940884020818767
+"[""CPUReq=LowCPU"", ""Limit=NoLimit"", ""Scheduler=Default""]",3,6745,0.26198244387477665
+"[""CPUReq=LowCPU"", ""Limit=NoLimit"", ""Tier=Best_Effort_Batch""]",3,1441,0.05596985939563427
+"[""CPUReq=LowCPU"", ""Limit=NoLimit"", ""Tier=Production""]",3,6092,0.23661928066495766
+"[""CPUReq=LowCPU"", ""MemReq=LowMem"", ""Outcome=FINISH""]",3,4048,0.1572283073098734
+"[""CPUReq=LowCPU"", ""MemReq=LowMem"", ""Outcome=KILL""]",3,2146,0.08335275382583703
+"[""CPUReq=LowCPU"", ""MemReq=LowMem"", ""SchedClass=0""]",3,3734,0.14503223801755613
+"[""CPUReq=LowCPU"", ""MemReq=LowMem"", ""Scheduler=Default""]",3,5390,0.20935290918977706
+"[""CPUReq=LowCPU"", ""MemReq=LowMem"", ""Tier=Production""]",3,4895,0.19012662161112406
+"[""CPUReq=LowCPU"", ""Outcome=FINISH"", ""SchedClass=0""]",3,3651,0.14180843626194362
+"[""CPUReq=LowCPU"", ""Outcome=FINISH"", ""Scheduler=Default""]",3,4593,0.17839664413889536
+"[""CPUReq=LowCPU"", ""Outcome=FINISH"", ""Tier=Production""]",3,4259,0.1654237551464305
+"[""CPUReq=LowCPU"", ""Outcome=KILL"", ""Scheduler=Default""]",3,2080,0.08078924881534996
+"[""CPUReq=LowCPU"", ""Outcome=KILL"", ""Tier=Production""]",3,1819,0.07065175172842383
+"[""CPUReq=LowCPU"", ""SchedClass=0"", ""Scheduler=Default""]",3,4208,0.16344286491105414
+"[""CPUReq=LowCPU"", ""SchedClass=0"", ""Tier=Production""]",3,4106,0.1594810844403014
+"[""CPUReq=LowCPU"", ""Scheduler=Batch"", ""Tier=Best_Effort_Batch""]",3,1451,0.056358269245708074
+"[""CPUReq=LowCPU"", ""Scheduler=Default"", ""Tier=Production""]",3,6123,0.23782335120018644
+"[""CPUReq=MedCPU"", ""Fleet=SingleTask"", ""Hierarchy=Child""]",3,5675,0.2204225899168803
+"[""CPUReq=MedCPU"", ""Fleet=SingleTask"", ""Hierarchy=Root""]",3,1427,0.05542608560553096
+"[""CPUReq=MedCPU"", ""Fleet=SingleTask"", ""Limit=NoLimit""]",3,7088,0.2753049017323079
+"[""CPUReq=MedCPU"", ""Fleet=SingleTask"", ""MemReq=HighMem""]",3,2390,0.09282995416763769
+"[""CPUReq=MedCPU"", ""Fleet=SingleTask"", ""MemReq=LowMem""]",3,1553,0.06032004971646081
+"[""CPUReq=MedCPU"", ""Fleet=SingleTask"", ""MemReq=MedMem""]",3,3159,0.12269867163831275
+"[""CPUReq=MedCPU"", ""Fleet=SingleTask"", ""Outcome=KILL""]",3,5844,0.22698671638312748
+"[""CPUReq=MedCPU"", ""Fleet=SingleTask"", ""SchedClass=1""]",3,5326,0.20686708614930474
+"[""CPUReq=MedCPU"", ""Fleet=SingleTask"", ""Scheduler=Default""]",3,6383,0.24792200730210517
+"[""CPUReq=MedCPU"", ""Fleet=SingleTask"", ""Tier=Production""]",3,6179,0.2399984463605997
+"[""CPUReq=MedCPU"", ""Hierarchy=Child"", ""Limit=NoLimit""]",3,6953,0.27006136875631165
+"[""CPUReq=MedCPU"", ""Hierarchy=Child"", ""MemReq=HighMem""]",3,2647,0.1028120873145343
+"[""CPUReq=MedCPU"", ""Hierarchy=Child"", ""MemReq=MedMem""]",3,3303,0.12829177347937543
+"[""CPUReq=MedCPU"", ""Hierarchy=Child"", ""Outcome=KILL""]",3,6621,0.2571661617338616
+"[""CPUReq=MedCPU"", ""Hierarchy=Child"", ""SchedClass=1""]",3,6387,0.2480773712421347
+"[""CPUReq=MedCPU"", ""Hierarchy=Child"", ""Scheduler=Default""]",3,6393,0.24831041715217897
+"[""CPUReq=MedCPU"", ""Hierarchy=Child"", ""Tier=Production""]",3,6297,0.2445816825914705
+"[""CPUReq=MedCPU"", ""Hierarchy=Root"", ""Limit=NoLimit""]",3,1608,0.062456303891866696
+"[""CPUReq=MedCPU"", ""Limit=NoLimit"", ""MemReq=HighMem""]",3,3271,0.12704886195913928
+"[""CPUReq=MedCPU"", ""Limit=NoLimit"", ""MemReq=LowMem""]",3,1704,0.06618503845257516
+"[""CPUReq=MedCPU"", ""Limit=NoLimit"", ""MemReq=MedMem""]",3,3586,0.1392837722364639
+"[""CPUReq=MedCPU"", ""Limit=NoLimit"", ""Outcome=KILL""]",3,7263,0.2821020741085994
+"[""CPUReq=MedCPU"", ""Limit=NoLimit"", ""SchedClass=1""]",3,6589,0.25592325021362544
+"[""CPUReq=MedCPU"", ""Limit=NoLimit"", ""Scheduler=Default""]",3,7604,0.2953468499961159
+"[""CPUReq=MedCPU"", ""Limit=NoLimit"", ""Tier=Production""]",3,7360,0.2858696496543152
+"[""CPUReq=MedCPU"", ""MemReq=HighMem"", ""Outcome=KILL""]",3,2909,0.1129884253864678
+"[""CPUReq=MedCPU"", ""MemReq=HighMem"", ""SchedClass=1""]",3,2498,0.0970247805484347
+"[""CPUReq=MedCPU"", ""MemReq=HighMem"", ""Scheduler=Default""]",3,2879,0.1118231958362464
+"[""CPUReq=MedCPU"", ""MemReq=HighMem"", ""Tier=Production""]",3,2762,0.10727880059038297
+"[""CPUReq=MedCPU"", ""MemReq=LowMem"", ""Scheduler=Default""]",3,1479,0.05744581682591471
+"[""CPUReq=MedCPU"", ""MemReq=LowMem"", ""Tier=Production""]",3,1376,0.05344519537015459
+"[""CPUReq=MedCPU"", ""MemReq=MedMem"", ""Outcome=KILL""]",3,3264,0.12677697506408764
+"[""CPUReq=MedCPU"", ""MemReq=MedMem"", ""SchedClass=1""]",3,3219,0.12502913073875555
+"[""CPUReq=MedCPU"", ""MemReq=MedMem"", ""Scheduler=Default""]",3,3257,0.12650508816903597
+"[""CPUReq=MedCPU"", ""MemReq=MedMem"", ""Tier=Production""]",3,3227,0.12533985861881458
+"[""CPUReq=MedCPU"", ""Outcome=KILL"", ""SchedClass=1""]",3,6457,0.2507962401926513
+"[""CPUReq=MedCPU"", ""Outcome=KILL"", ""Scheduler=Default""]",3,6917,0.268663093296046
+"[""CPUReq=MedCPU"", ""Outcome=KILL"", ""Tier=Production""]",3,6773,0.2630699914549833
+"[""CPUReq=MedCPU"", ""SchedClass=1"", ""Scheduler=Default""]",3,6417,0.2492426007923561
+"[""CPUReq=MedCPU"", ""SchedClass=1"", ""Tier=Production""]",3,6370,0.24741707449700925
+"[""CPUReq=MedCPU"", ""Scheduler=Default"", ""Tier=Production""]",3,7365,0.28606385457935213
+"[""Fleet=SingleTask"", ""Hierarchy=Child"", ""Limit=NoLimit""]",3,12187,0.47335508428493744
+"[""Fleet=SingleTask"", ""Hierarchy=Child"", ""MemReq=HighMem""]",3,4548,0.17664879981356327
+"[""Fleet=SingleTask"", ""Hierarchy=Child"", ""MemReq=LowMem""]",3,1694,0.06579662860250136
+"[""Fleet=SingleTask"", ""Hierarchy=Child"", ""MemReq=MedMem""]",3,5950,0.23110386079390974
+"[""Fleet=SingleTask"", ""Hierarchy=Child"", ""Outcome=KILL""]",3,11663,0.45300240814107046
+"[""Fleet=SingleTask"", ""Hierarchy=Child"", ""SchedClass=1""]",3,11353,0.4409617027887827
+"[""Fleet=SingleTask"", ""Hierarchy=Child"", ""Scheduler=Default""]",3,11311,0.43933038141847275
+"[""Fleet=SingleTask"", ""Hierarchy=Child"", ""Tier=Production""]",3,11204,0.43517439602268315
+"[""Fleet=SingleTask"", ""Hierarchy=Root"", ""Limit=NoLimit""]",3,7866,0.3055231880680494
+"[""Fleet=SingleTask"", ""Hierarchy=Root"", ""MemReq=HighMem""]",3,1390,0.0539889691602579
+"[""Fleet=SingleTask"", ""Hierarchy=Root"", ""MemReq=LowMem""]",3,5655,0.2196457702167327
+"[""Fleet=SingleTask"", ""Hierarchy=Root"", ""Outcome=FINISH""]",3,5515,0.21420803231569951
+"[""Fleet=SingleTask"", ""Hierarchy=Root"", ""Outcome=KILL""]",3,2243,0.08712032937155287
+"[""Fleet=SingleTask"", ""Hierarchy=Root"", ""SchedClass=0""]",3,4268,0.16577332401149694
+"[""Fleet=SingleTask"", ""Hierarchy=Root"", ""SchedClass=3""]",3,1370,0.05321214946011031
+"[""Fleet=SingleTask"", ""Hierarchy=Root"", ""Scheduler=Default""]",3,7022,0.27274139672182085
+"[""Fleet=SingleTask"", ""Hierarchy=Root"", ""Tier=Production""]",3,6428,0.24966985162743727
+"[""Fleet=SingleTask"", ""Limit=NoLimit"", ""MemReq=HighMem""]",3,5925,0.23013283616872524
+"[""Fleet=SingleTask"", ""Limit=NoLimit"", ""MemReq=LowMem""]",3,7316,0.2841606463139905
+"[""Fleet=SingleTask"", ""Limit=NoLimit"", ""MemReq=MedMem""]",3,6812,0.2645847898702711
+"[""Fleet=SingleTask"", ""Limit=NoLimit"", ""Outcome=FINISH""]",3,5964,0.23164763458401305
+"[""Fleet=SingleTask"", ""Limit=NoLimit"", ""Outcome=KILL""]",3,13856,0.5381806882622543
+"[""Fleet=SingleTask"", ""Limit=NoLimit"", ""SchedClass=0""]",3,4268,0.16577332401149694
+"[""Fleet=SingleTask"", ""Limit=NoLimit"", ""SchedClass=1""]",3,12373,0.4805795074963101
+"[""Fleet=SingleTask"", ""Limit=NoLimit"", ""SchedClass=2""]",3,2066,0.08024547502524663
+"[""Fleet=SingleTask"", ""Limit=NoLimit"", ""SchedClass=3""]",3,1346,0.052279965819933195
+"[""Fleet=SingleTask"", ""Limit=NoLimit"", ""Scheduler=Batch""]",3,1763,0.06847665656801057
+"[""Fleet=SingleTask"", ""Limit=NoLimit"", ""Scheduler=Default""]",3,18290,0.7104016157849763
+"[""Fleet=SingleTask"", ""Limit=NoLimit"", ""Tier=Best_Effort_Batch""]",3,1440,0.05593101841062689
+"[""Fleet=SingleTask"", ""Limit=NoLimit"", ""Tier=Production""]",3,17602,0.6836790180998991
+"[""Fleet=SingleTask"", ""MemReq=HighMem"", ""Outcome=KILL""]",3,4984,0.19358346927678086
+"[""Fleet=SingleTask"", ""MemReq=HighMem"", ""SchedClass=1""]",3,4539,0.17629923094849687
+"[""Fleet=SingleTask"", ""MemReq=HighMem"", ""Scheduler=Default""]",3,5487,0.2131204847354929
+"[""Fleet=SingleTask"", ""MemReq=HighMem"", ""Tier=Production""]",3,5322,0.20671172220927522
+"[""Fleet=SingleTask"", ""MemReq=LowMem"", ""Outcome=FINISH""]",3,4367,0.16961858152722753
+"[""Fleet=SingleTask"", ""MemReq=LowMem"", ""Outcome=KILL""]",3,2873,0.11159014992620213
+"[""Fleet=SingleTask"", ""MemReq=LowMem"", ""SchedClass=0""]",3,3435,0.13341878350034958
+"[""Fleet=SingleTask"", ""MemReq=LowMem"", ""SchedClass=1""]",3,1880,0.073021051813874
+"[""Fleet=SingleTask"", ""MemReq=LowMem"", ""Scheduler=Default""]",3,6453,0.25064087625262177
+"[""Fleet=SingleTask"", ""MemReq=LowMem"", ""Tier=Production""]",3,6020,0.2338227297444263
+"[""Fleet=SingleTask"", ""MemReq=MedMem"", ""Outcome=KILL""]",3,6049,0.23494911830964033
+"[""Fleet=SingleTask"", ""MemReq=MedMem"", ""SchedClass=1""]",3,5963,0.23160879359900566
+"[""Fleet=SingleTask"", ""MemReq=MedMem"", ""Scheduler=Default""]",3,6393,0.24831041715217897
+"[""Fleet=SingleTask"", ""MemReq=MedMem"", ""Tier=Production""]",3,6290,0.24430979569641886
+"[""Fleet=SingleTask"", ""Outcome=FINISH"", ""SchedClass=0""]",3,3697,0.14359512157228307
+"[""Fleet=SingleTask"", ""Outcome=FINISH"", ""Scheduler=Default""]",3,4984,0.19358346927678086
+"[""Fleet=SingleTask"", ""Outcome=FINISH"", ""Tier=Production""]",3,4545,0.17653227685854114
+"[""Fleet=SingleTask"", ""Outcome=KILL"", ""SchedClass=1""]",3,11492,0.4463605997048085
+"[""Fleet=SingleTask"", ""Outcome=KILL"", ""Scheduler=Default""]",3,13190,0.5123125922473394
+"[""Fleet=SingleTask"", ""Outcome=KILL"", ""Tier=Production""]",3,12990,0.5045443952458635
+"[""Fleet=SingleTask"", ""SchedClass=0"", ""Scheduler=Default""]",3,4161,0.1616173386157073
+"[""Fleet=SingleTask"", ""SchedClass=0"", ""Tier=Production""]",3,4045,0.15711178435485124
+"[""Fleet=SingleTask"", ""SchedClass=1"", ""Scheduler=Default""]",3,11965,0.46473238561329916
+"[""Fleet=SingleTask"", ""SchedClass=1"", ""Tier=Production""]",3,11679,0.45362386390118853
+"[""Fleet=SingleTask"", ""SchedClass=3"", ""Scheduler=Default""]",3,1368,0.05313446749009555
+"[""Fleet=SingleTask"", ""Scheduler=Batch"", ""Tier=Best_Effort_Batch""]",3,1453,0.056435951215722834
+"[""Fleet=SingleTask"", ""Scheduler=Default"", ""Tier=Production""]",3,17632,0.6848442476501204
+"[""Fleet=SmallFleet"", ""Hierarchy=Child"", ""Limit=NoLimit""]",3,3693,0.14343975763225356
+"[""Fleet=SmallFleet"", ""Hierarchy=Child"", ""MemReq=HighMem""]",3,1953,0.07585644371941272
+"[""Fleet=SmallFleet"", ""Hierarchy=Child"", ""MemReq=MedMem""]",3,1462,0.05678552008078925
+"[""Fleet=SmallFleet"", ""Hierarchy=Child"", ""Outcome=KILL""]",3,3664,0.14231336906703954
+"[""Fleet=SmallFleet"", ""Hierarchy=Child"", ""SchedClass=1""]",3,3547,0.13776897382117612
+"[""Fleet=SmallFleet"", ""Hierarchy=Child"", ""Scheduler=Default""]",3,3488,0.1354773557057407
+"[""Fleet=SmallFleet"", ""Hierarchy=Child"", ""Tier=Production""]",3,3436,0.13345762448535695
+"[""Fleet=SmallFleet"", ""Limit=NoLimit"", ""MemReq=HighMem""]",3,2114,0.08210984230560087
+"[""Fleet=SmallFleet"", ""Limit=NoLimit"", ""MemReq=MedMem""]",3,1545,0.06000932183640177
+"[""Fleet=SmallFleet"", ""Limit=NoLimit"", ""Outcome=KILL""]",3,4202,0.16320981900100986
+"[""Fleet=SmallFleet"", ""Limit=NoLimit"", ""SchedClass=1""]",3,3610,0.14021595587664104
+"[""Fleet=SmallFleet"", ""Limit=NoLimit"", ""Scheduler=Default""]",3,4206,0.16336518294103938
+"[""Fleet=SmallFleet"", ""Limit=NoLimit"", ""Tier=Production""]",3,4047,0.157189466324866
+"[""Fleet=SmallFleet"", ""MemReq=HighMem"", ""Outcome=KILL""]",3,2082,0.08086693078536472
+"[""Fleet=SmallFleet"", ""MemReq=HighMem"", ""SchedClass=1""]",3,1930,0.07496310106424299
+"[""Fleet=SmallFleet"", ""MemReq=HighMem"", ""Scheduler=Default""]",3,2052,0.07970170123514332
+"[""Fleet=SmallFleet"", ""MemReq=HighMem"", ""Tier=Production""]",3,2042,0.07931329138506953
+"[""Fleet=SmallFleet"", ""MemReq=MedMem"", ""Outcome=KILL""]",3,1519,0.0589994562262099
+"[""Fleet=SmallFleet"", ""MemReq=MedMem"", ""SchedClass=1""]",3,1450,0.05631942826070069
+"[""Fleet=SmallFleet"", ""MemReq=MedMem"", ""Scheduler=Default""]",3,1477,0.05736813485589994
+"[""Fleet=SmallFleet"", ""MemReq=MedMem"", ""Tier=Production""]",3,1454,0.05647479220073021
+"[""Fleet=SmallFleet"", ""Outcome=KILL"", ""SchedClass=1""]",3,3571,0.13870115746135322
+"[""Fleet=SmallFleet"", ""Outcome=KILL"", ""Scheduler=Default""]",3,4011,0.15579119086460033
+"[""Fleet=SmallFleet"", ""Outcome=KILL"", ""Tier=Production""]",3,3861,0.14996504311349335
+"[""Fleet=SmallFleet"", ""SchedClass=1"", ""Scheduler=Default""]",3,3521,0.13675910821098422
+"[""Fleet=SmallFleet"", ""SchedClass=1"", ""Tier=Production""]",3,3464,0.13454517206556357
+"[""Fleet=SmallFleet"", ""Scheduler=Default"", ""Tier=Production""]",3,4065,0.15788860405499883
+"[""Hierarchy=Child"", ""Limit=NoLimit"", ""MemReq=HighMem""]",3,6900,0.2680027965509205
+"[""Hierarchy=Child"", ""Limit=NoLimit"", ""MemReq=LowMem""]",3,2210,0.08583857686630933
+"[""Hierarchy=Child"", ""Limit=NoLimit"", ""MemReq=MedMem""]",3,7585,0.2946088712809757
+"[""Hierarchy=Child"", ""Limit=NoLimit"", ""Outcome=KILL""]",3,16079,0.6245241979336597
+"[""Hierarchy=Child"", ""Limit=NoLimit"", ""SchedClass=1""]",3,15174,0.5893731065019809
+"[""Hierarchy=Child"", ""Limit=NoLimit"", ""Scheduler=Batch""]",3,1765,0.06855433853802533
+"[""Hierarchy=Child"", ""Limit=NoLimit"", ""Scheduler=Default""]",3,14930,0.5798959061601803
+"[""Hierarchy=Child"", ""Limit=NoLimit"", ""Tier=Best_Effort_Batch""]",3,1425,0.0553484036355162
+"[""Hierarchy=Child"", ""Limit=NoLimit"", ""Tier=Production""]",3,14728,0.5720500271886895
+"[""Hierarchy=Child"", ""MemReq=HighMem"", ""Outcome=KILL""]",3,6657,0.25856443719412725
+"[""Hierarchy=Child"", ""MemReq=HighMem"", ""SchedClass=1""]",3,6259,0.24310572516119008
+"[""Hierarchy=Child"", ""MemReq=HighMem"", ""Scheduler=Default""]",3,6225,0.24178513167093918
+"[""Hierarchy=Child"", ""MemReq=HighMem"", ""Tier=Production""]",3,6146,0.23871669385535618
+"[""Hierarchy=Child"", ""MemReq=LowMem"", ""Outcome=KILL""]",3,1985,0.07709935523964888
+"[""Hierarchy=Child"", ""MemReq=LowMem"", ""SchedClass=1""]",3,1628,0.06323312359201429
+"[""Hierarchy=Child"", ""MemReq=LowMem"", ""Scheduler=Default""]",3,1534,0.0595820710013206
+"[""Hierarchy=Child"", ""MemReq=LowMem"", ""Tier=Production""]",3,1425,0.0553484036355162
+"[""Hierarchy=Child"", ""MemReq=MedMem"", ""Outcome=KILL""]",3,7443,0.28909345140992776
+"[""Hierarchy=Child"", ""MemReq=MedMem"", ""SchedClass=1""]",3,7292,0.2832284626738134
+"[""Hierarchy=Child"", ""MemReq=MedMem"", ""Scheduler=Default""]",3,7171,0.27852870348792047
+"[""Hierarchy=Child"", ""MemReq=MedMem"", ""Tier=Production""]",3,7157,0.27798492969781713
+"[""Hierarchy=Child"", ""Outcome=KILL"", ""SchedClass=1""]",3,15048,0.584479142391051
+"[""Hierarchy=Child"", ""Outcome=KILL"", ""Scheduler=Batch""]",3,1318,0.05119241823972656
+"[""Hierarchy=Child"", ""Outcome=KILL"", ""Scheduler=Default""]",3,14767,0.5735648256039774
+"[""Hierarchy=Child"", ""Outcome=KILL"", ""Tier=Production""]",3,14583,0.5664180843626194
+"[""Hierarchy=Child"", ""SchedClass=1"", ""Scheduler=Default""]",3,14784,0.5742251223491027
+"[""Hierarchy=Child"", ""SchedClass=1"", ""Tier=Production""]",3,14663,0.5695253631632098
+"[""Hierarchy=Child"", ""Scheduler=Batch"", ""Tier=Best_Effort_Batch""]",3,1434,0.055697972500582615
+"[""Hierarchy=Child"", ""Scheduler=Default"", ""Tier=Production""]",3,14728,0.5720500271886895
+"[""Hierarchy=Root"", ""Limit=NoLimit"", ""MemReq=HighMem""]",3,1648,0.06400994329216189
+"[""Hierarchy=Root"", ""Limit=NoLimit"", ""MemReq=LowMem""]",3,6321,0.24551386623164764
+"[""Hierarchy=Root"", ""Limit=NoLimit"", ""Outcome=FINISH""]",3,5814,0.2258214868329061
+"[""Hierarchy=Root"", ""Limit=NoLimit"", ""Outcome=KILL""]",3,2924,0.1135710401615785
+"[""Hierarchy=Root"", ""Limit=NoLimit"", ""SchedClass=0""]",3,4589,0.17824128019886584
+"[""Hierarchy=Root"", ""Limit=NoLimit"", ""SchedClass=2""]",3,1393,0.05410549211528004
+"[""Hierarchy=Root"", ""Limit=NoLimit"", ""SchedClass=3""]",3,1737,0.06746679095781868
+"[""Hierarchy=Root"", ""Limit=NoLimit"", ""Scheduler=Default""]",3,7906,0.3070768274683446
+"[""Hierarchy=Root"", ""Limit=NoLimit"", ""Tier=Production""]",3,7193,0.2793832051580828
+"[""Hierarchy=Root"", ""MemReq=HighMem"", ""Scheduler=Default""]",3,1373,0.05332867241513245
+"[""Hierarchy=Root"", ""MemReq=LowMem"", ""Outcome=FINISH""]",3,4440,0.17245397343276625
+"[""Hierarchy=Root"", ""MemReq=LowMem"", ""Outcome=KILL""]",3,1803,0.07003029596830576
+"[""Hierarchy=Root"", ""MemReq=LowMem"", ""SchedClass=0""]",3,3699,0.14367280354229783
+"[""Hierarchy=Root"", ""MemReq=LowMem"", ""Scheduler=Default""]",3,5876,0.22822962790336362
+"[""Hierarchy=Root"", ""MemReq=LowMem"", ""Tier=Production""]",3,5381,0.20900334032471063
+"[""Hierarchy=Root"", ""Outcome=FINISH"", ""SchedClass=0""]",3,3803,0.14771226598306533
+"[""Hierarchy=Root"", ""Outcome=FINISH"", ""Scheduler=Default""]",3,5207,0.20224500893342656
+"[""Hierarchy=Root"", ""Outcome=FINISH"", ""Tier=Production""]",3,4781,0.18569874932028277
+"[""Hierarchy=Root"", ""Outcome=KILL"", ""Scheduler=Default""]",3,2641,0.10257904140449002
+"[""Hierarchy=Root"", ""Outcome=KILL"", ""Tier=Production""]",3,2419,0.09395634273285171
+"[""Hierarchy=Root"", ""SchedClass=0"", ""Scheduler=Default""]",3,4485,0.17420181775809834
+"[""Hierarchy=Root"", ""SchedClass=0"", ""Tier=Production""]",3,4347,0.16884176182707994
+"[""Hierarchy=Root"", ""SchedClass=3"", ""Scheduler=Default""]",3,1778,0.06905927134312126
+"[""Hierarchy=Root"", ""SchedClass=3"", ""Tier=Production""]",3,1596,0.06199021207177814
+"[""Hierarchy=Root"", ""Scheduler=Default"", ""Tier=Production""]",3,7256,0.28183018721354774
+"[""Limit=NoLimit"", ""MemReq=HighMem"", ""Outcome=KILL""]",3,7496,0.2911520236153189
+"[""Limit=NoLimit"", ""MemReq=HighMem"", ""SchedClass=1""]",3,6604,0.2565058649887361
+"[""Limit=NoLimit"", ""MemReq=HighMem"", ""Scheduler=Default""]",3,7567,0.2939097335508428
+"[""Limit=NoLimit"", ""MemReq=HighMem"", ""Tier=Production""]",3,7371,0.28629690048939643
+"[""Limit=NoLimit"", ""MemReq=LowMem"", ""Outcome=FINISH""]",3,4635,0.1800279655092053
+"[""Limit=NoLimit"", ""MemReq=LowMem"", ""Outcome=KILL""]",3,3757,0.14592558067272587
+"[""Limit=NoLimit"", ""MemReq=LowMem"", ""SchedClass=0""]",3,3887,0.15097490872368524
+"[""Limit=NoLimit"", ""MemReq=LowMem"", ""SchedClass=1""]",3,2254,0.08754758020663404
+"[""Limit=NoLimit"", ""MemReq=LowMem"", ""Scheduler=Default""]",3,7376,0.2864911054144333
+"[""Limit=NoLimit"", ""MemReq=LowMem"", ""Tier=Production""]",3,6774,0.26310883243999067
+"[""Limit=NoLimit"", ""MemReq=MedMem"", ""Outcome=KILL""]",3,7750,0.3010176338071934
+"[""Limit=NoLimit"", ""MemReq=MedMem"", ""SchedClass=1""]",3,7549,0.29321059582071
+"[""Limit=NoLimit"", ""MemReq=MedMem"", ""Scheduler=Default""]",3,7893,0.30657189466324863
+"[""Limit=NoLimit"", ""MemReq=MedMem"", ""Tier=Production""]",3,7776,0.3020274994173852
+"[""Limit=NoLimit"", ""Outcome=FINISH"", ""SchedClass=0""]",3,3847,0.14942126932339003
+"[""Limit=NoLimit"", ""Outcome=FINISH"", ""Scheduler=Default""]",3,5279,0.2050415598539579
+"[""Limit=NoLimit"", ""Outcome=FINISH"", ""Tier=Production""]",3,4836,0.18783500349568866
+"[""Limit=NoLimit"", ""Outcome=KILL"", ""SchedClass=0""]",3,1375,0.05340635438514721
+"[""Limit=NoLimit"", ""Outcome=KILL"", ""SchedClass=1""]",3,15443,0.5998213314689661
+"[""Limit=NoLimit"", ""Outcome=KILL"", ""Scheduler=Batch""]",3,1657,0.06435951215722831
+"[""Limit=NoLimit"", ""Outcome=KILL"", ""Scheduler=Default""]",3,17346,0.6737357259380098
+"[""Limit=NoLimit"", ""Outcome=KILL"", ""Tier=Best_Effort_Batch""]",3,1372,0.05328983143012507
+"[""Limit=NoLimit"", ""Outcome=KILL"", ""Tier=Production""]",3,16954,0.6585100598151169
+"[""Limit=NoLimit"", ""SchedClass=0"", ""Scheduler=Default""]",3,4476,0.17385224889303194
+"[""Limit=NoLimit"", ""SchedClass=0"", ""Tier=Production""]",3,4334,0.168336829021984
+"[""Limit=NoLimit"", ""SchedClass=1"", ""Scheduler=Default""]",3,15637,0.6073564825603978
+"[""Limit=NoLimit"", ""SchedClass=1"", ""Tier=Production""]",3,15248,0.5922473393925269
+"[""Limit=NoLimit"", ""SchedClass=3"", ""Scheduler=Default""]",3,1736,0.0674279499728113
+"[""Limit=NoLimit"", ""SchedClass=3"", ""Tier=Production""]",3,1569,0.06094150547657889
+"[""Limit=NoLimit"", ""Scheduler=Batch"", ""Tier=Best_Effort_Batch""]",3,2332,0.09057717703720966
+"[""Limit=NoLimit"", ""Scheduler=Default"", ""Tier=Production""]",3,21921,0.8514332323467723
+"[""MemReq=HighMem"", ""Outcome=KILL"", ""SchedClass=1""]",3,6345,0.24644604987182475
+"[""MemReq=HighMem"", ""Outcome=KILL"", ""Scheduler=Default""]",3,6927,0.2690515031461198
+"[""MemReq=HighMem"", ""Outcome=KILL"", ""Tier=Production""]",3,6812,0.2645847898702711
+"[""MemReq=HighMem"", ""SchedClass=1"", ""Scheduler=Default""]",3,6407,0.24885419094228228
+"[""MemReq=HighMem"", ""SchedClass=1"", ""Tier=Production""]",3,6337,0.24613532199176572
+"[""MemReq=HighMem"", ""Scheduler=Default"", ""Tier=Production""]",3,7400,0.2874232890546104
+"[""MemReq=LowMem"", ""Outcome=FINISH"", ""SchedClass=0""]",3,3183,0.12363085527848987
+"[""MemReq=LowMem"", ""Outcome=FINISH"", ""Scheduler=Default""]",3,4252,0.16515186825137884
+"[""MemReq=LowMem"", ""Outcome=FINISH"", ""Tier=Production""]",3,3956,0.15365493668919444
+"[""MemReq=LowMem"", ""Outcome=KILL"", ""SchedClass=1""]",3,1746,0.06781635982288511
+"[""MemReq=LowMem"", ""Outcome=KILL"", ""Scheduler=Default""]",3,3056,0.11869805018255263
+"[""MemReq=LowMem"", ""Outcome=KILL"", ""Tier=Production""]",3,2811,0.10918200885574458
+"[""MemReq=LowMem"", ""SchedClass=0"", ""Scheduler=Default""]",3,3657,0.1420414821719879
+"[""MemReq=LowMem"", ""SchedClass=0"", ""Tier=Production""]",3,3551,0.13792433776120563
+"[""MemReq=LowMem"", ""SchedClass=1"", ""Scheduler=Default""]",3,1914,0.07434164530412492
+"[""MemReq=LowMem"", ""SchedClass=1"", ""Tier=Production""]",3,1659,0.06443719412724307
+"[""MemReq=LowMem"", ""Scheduler=Default"", ""Tier=Production""]",3,6806,0.2643517439602268
+"[""MemReq=MedMem"", ""Outcome=KILL"", ""SchedClass=1""]",3,7365,0.28606385457935213
+"[""MemReq=MedMem"", ""Outcome=KILL"", ""Scheduler=Default""]",3,7425,0.2883943136797949
+"[""MemReq=MedMem"", ""Outcome=KILL"", ""Tier=Production""]",3,7379,0.28660762836945547
+"[""MemReq=MedMem"", ""SchedClass=1"", ""Scheduler=Default""]",3,7330,0.28470442010409386
+"[""MemReq=MedMem"", ""SchedClass=1"", ""Tier=Production""]",3,7266,0.2822185970636215
+"[""MemReq=MedMem"", ""Scheduler=Default"", ""Tier=Production""]",3,7778,0.3021051813874
+"[""Outcome=FINISH"", ""SchedClass=0"", ""Scheduler=Default""]",3,3704,0.14386700846733474
+"[""Outcome=FINISH"", ""SchedClass=0"", ""Tier=Production""]",3,3597,0.1397110230715451
+"[""Outcome=FINISH"", ""Scheduler=Default"", ""Tier=Production""]",3,4847,0.18826225433076982
+"[""Outcome=KILL"", ""SchedClass=1"", ""Scheduler=Default""]",3,14929,0.5798570651751729
+"[""Outcome=KILL"", ""SchedClass=1"", ""Tier=Production""]",3,14782,0.574147440379088
+"[""Outcome=KILL"", ""Scheduler=Batch"", ""Tier=Best_Effort_Batch""]",3,1388,0.05391128719024314
+"[""Outcome=KILL"", ""Scheduler=Default"", ""Tier=Production""]",3,17002,0.6603744270954711
+"[""SchedClass=0"", ""Scheduler=Default"", ""Tier=Production""]",3,4351,0.16899712576710946
+"[""SchedClass=1"", ""Scheduler=Default"", ""Tier=Production""]",3,15262,0.5927911131826303
+"[""SchedClass=3"", ""Scheduler=Default"", ""Tier=Production""]",3,1597,0.06202905305678552

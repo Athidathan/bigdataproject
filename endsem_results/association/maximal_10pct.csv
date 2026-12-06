@@ -1,0 +1,18 @@
+items,length,support_count,support
+"[""Limit=NoLimit"", ""Scheduler=Batch""]",2,2811,0.10918200885574458
+"[""AutoScale=CONSTRAINED"", ""Limit=NoLimit"", ""MemReq=LowMem""]",3,2623,0.10187990367435718
+"[""CPUReq=LowCPU"", ""Limit=NoLimit"", ""Outcome=KILL""]",3,3322,0.12902975219451565
+"[""AutoScale=CONSTRAINED"", ""CPUReq=MedCPU"", ""Limit=NoLimit"", ""MemReq=HighMem""]",4,2709,0.10522022838499184
+"[""CPUReq=MedCPU"", ""Hierarchy=Child"", ""Limit=NoLimit"", ""MemReq=HighMem""]",4,2647,0.1028120873145343
+"[""Fleet=SingleTask"", ""Limit=NoLimit"", ""MemReq=LowMem"", ""Outcome=KILL""]",4,2846,0.11054144333100288
+"[""Hierarchy=Root"", ""Limit=NoLimit"", ""Outcome=KILL"", ""Scheduler=Default""]",4,2579,0.10017090033403248
+"[""AutoScale=CONSTRAINED"", ""CPUReq=HighCPU"", ""Fleet=SingleTask"", ""Limit=NoLimit"", ""MemReq=HighMem""]",5,2583,0.100326264274062
+"[""Limit=NoLimit"", ""MemReq=LowMem"", ""Outcome=KILL"", ""Scheduler=Default"", ""Tier=Production""]",5,2794,0.10852171211061913
+"[""CPUReq=MedCPU"", ""Limit=NoLimit"", ""MemReq=HighMem"", ""Outcome=KILL"", ""Scheduler=Default"", ""Tier=Production""]",6,2627,0.10203526761438671
+"[""CPUReq=HighCPU"", ""Fleet=SingleTask"", ""Limit=NoLimit"", ""MemReq=HighMem"", ""Outcome=KILL"", ""Scheduler=Default"", ""Tier=Production""]",7,2613,0.10149149382428338
+"[""AutoScale=CONSTRAINED"", ""Fleet=SmallFleet"", ""Hierarchy=Child"", ""Limit=NoLimit"", ""Outcome=KILL"", ""SchedClass=1"", ""Scheduler=Default"", ""Tier=Production""]",8,3420,0.13283616872523887
+"[""AutoScale=CONSTRAINED"", ""CPUReq=HighCPU"", ""Hierarchy=Child"", ""Limit=NoLimit"", ""MemReq=HighMem"", ""Outcome=KILL"", ""SchedClass=1"", ""Scheduler=Default"", ""Tier=Production""]",9,3744,0.14542064786762993
+"[""AutoScale=CONSTRAINED"", ""Fleet=SingleTask"", ""Hierarchy=Child"", ""Limit=NoLimit"", ""MemReq=HighMem"", ""Outcome=KILL"", ""SchedClass=1"", ""Scheduler=Default"", ""Tier=Production""]",9,4193,0.16286025013594344
+"[""AutoScale=CONSTRAINED"", ""CPUReq=HighCPU"", ""Fleet=SingleTask"", ""Hierarchy=Child"", ""Limit=NoLimit"", ""MemReq=MedMem"", ""Outcome=KILL"", ""SchedClass=1"", ""Scheduler=Default"", ""Tier=Production""]",10,2933,0.11392060902664491
+"[""AutoScale=CONSTRAINED"", ""CPUReq=MedCPU"", ""Fleet=SingleTask"", ""Hierarchy=Child"", ""Limit=NoLimit"", ""MemReq=MedMem"", ""Outcome=KILL"", ""SchedClass=1"", ""Scheduler=Default"", ""Tier=Production""]",10,2775,0.1077837333954789
+"[""AutoScale=FULLY_AUTOMATED"", ""CPUReq=LowCPU"", ""Fleet=SingleTask"", ""Hierarchy=Root"", ""Limit=NoLimit"", ""MemReq=LowMem"", ""Outcome=FINISH"", ""SchedClass=0"", ""Scheduler=Default"", ""Tier=Production""]",10,2752,0.10689039074030918

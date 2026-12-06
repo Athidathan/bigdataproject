@@ -1,0 +1,4 @@
+Model,Accuracy,Recall_Abnormal,Precision_Abnormal,Macro_F1,Minority_F1_Finish,Minority_Recall_Finish,Minority_Precision_Finish,ROC_AUC,PR_AUC
+k-NN (Raw Unscaled),0.9328,0.9465,0.9638,0.911,0.8669,0.8909,0.8442,0.9802,0.992
+k-NN (Min-Max Scaled),0.968,0.9773,0.9801,0.9569,0.9351,0.9391,0.931,0.9941,0.9974
+k-NN (Z-Score Standardized),0.955,0.9681,0.9721,0.9395,0.9089,0.9146,0.9032,0.9899,0.9957

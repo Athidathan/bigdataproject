@@ -1,0 +1,5 @@
+Sentinel,Table,Occurrences,Percentage,Meaning,Treatment
+time = 0,collection_events,223,0.217,Pre-trace event: job submitted or scheduled before observation window started,Filter time >= 600s for temporal/hourly analytics; keep for lifecycle state
+time = 2^63 - 1,collection_events,0,0.0,Post-trace sentinel: event realized after trace ended or lost record,Capped / excluded from duration calculations
+machine_id = -1,instance_events,8,0.002,Dedicated unlogged machine (user-allocated private node),Handled as dedicated placement category
+assigned_memory = 0.0,instance_usage,7921,0.86,Borglet OS kernel did not enforce explicit memory cgroup limit,Flagged as unconstrained memory allotment

@@ -1,0 +1,23 @@
+{
+  "unique_baskets": 25746,
+  "eligible_jobs": 23394,
+  "eligible_windows": 720970,
+  "independently_reconstructed_profiles": 18047,
+  "outcomes": {
+    "test": {
+      "FAIL": 80,
+      "FINISH": 340,
+      "KILL": 4268
+    },
+    "train": {
+      "FAIL": 76,
+      "FINISH": 4803,
+      "KILL": 9153
+    },
+    "validation": {
+      "FAIL": 17,
+      "FINISH": 356,
+      "KILL": 4301
+    }
+  }
+}

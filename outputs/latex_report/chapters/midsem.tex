@@ -1,0 +1,252 @@
+\chapter{Trace Audit and Analytical Tables}\label{mid:audit}
+
+\section{Sampling frame and observational units}
+
+The mid-semester investigation used the May 2019 Google Borg trace exports to study activity, resource requests and usage, and job lifecycle outcomes. A collection identifies a submitted job or a related group of tasks. The task identifier combines the collection identifier and the instance index. A single instance can generate multiple state events and multiple usage records, and its observations can span several execution attempts. The machine tables track a separate timeline of infrastructure changes. These grains determine the unit of analysis for every reported percentage.
+
+The job sampling frame contains 25,746 collections in 50 hash buckets. The export reports a nominal inclusion rate of one in 200 jobs, with a weight of 200 for each sampled collection. A core sampling flag identifies 5,154 of those jobs. Usage records are present for 1,533 jobs, so the observed telemetry population is narrower than the flagged core population. The usage audit records a nominal weight of 2,000. The job and task findings consequently have different denominators, even when they concern a related workload property. Table~\ref{mid:raw-tables} summarizes the files and their role in the workflow.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Mid-semester export inventory and observational grains. Counts come from the sampling audit.}
+\label{mid:raw-tables}
+\begin{tabularx}{\linewidth}{@{}l r X@{}}
+\toprule
+Export & Rows & Grain \\
+\midrule
+Sampled jobs & 25,746 & Sampled collection \\
+Sampled machine IDs & 9,583 & Machine in the sampled frame \\
+Collection events & 102,776 & Recorded collection state event \\
+Instance events & 5,434,867 & Recorded task-instance state event \\
+Instance usage & 920,439 & Task-instance usage interval \\
+Machine events & 44,489 & Recorded machine state or capacity event \\
+Machine attributes & 1,640,960 & Recorded machine attribute change \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The membership checks verified that the collection identifiers in collection events and in usage records appeared in the sampled-job frame. This establishes the two checked links. Completeness of every lifecycle, machine-key integrity, and representativeness of observed telemetry require separate evidence. The data-quality scan covered the full collection and usage tables and the first 500,000 rows of each of the instance-event and machine-attribute tables. Missingness fractions from the partial scans describe the scanned rows.
+
+\section{Measurement scales, structural nulls, and sentinels}
+
+Collection, task, machine, and anonymized user identifiers encode identity. Priority and scheduling class carry an ordering. Scheduler and scaling-mode codes identify configurations, while resource quantities carry numeric magnitude in normalized trace units. The distinction matters for feature engineering. For example, ordering collections by identifier has no operational interpretation, although the same identifiers are essential to merging repeated observations without double counting them.
+
+Among collection-event rows, 35.05\% have no parent identifier and 99.63\% have no per-machine limit. The analysis encoded the presence of a parent and of a limit as separate binary fields, preserving the meanings of root status and unrestricted placement in the export. The first 500,000 instance-event rows contain 248,733 null machine assignments. Task events can occur before a host is recorded, so a machine-based analysis must distinguish these rows from observations of a randomly missing host value.
+
+The audit counted 223 zero-time collection events, eight dedicated-machine codes of $-1$ in the instance-event scan, and 7,921 usage rows with an assigned-memory value of zero. The latter value is interpreted in the audit as an unset explicit memory limit and is distinct from measured average memory use. The hourly roll-up excludes event times below 600 seconds and the maximum signed 64-bit timestamp used as an end-of-trace sentinel. No such maximum timestamp appeared in the audited collection table. The job integration retains boundary rows in the observed lifecycle history, so time-based and lifecycle summaries have different inclusion rules.
+
+\section{Integration at collection and instance grains}
+
+Joining the two event tables directly on collection identifier would multiply event records within each collection. The pipeline reduced each event stream to the intended key before joining. At collection grain, it sorted event history by timestamp and used the last recorded event type as the outcome. The configuration fields came from the grouped last observation. For nullable columns, pandas can return the last nonnull value for that column, so the resulting record is a summary of the observed history. A separate aggregation counted distinct instance indexes and eviction, failure, kill, and finish event rows. Mean requests were calculated over task-event records. Tasks with more recorded events therefore have more influence on a collection mean than otherwise equivalent tasks with fewer events.
+
+Scheduling delay was the difference between the first schedule timestamp and the earliest submit, queue, or enable timestamp. The code converted microseconds to seconds, clipped negative values at zero and filled missing delay with zero. A zero in the integrated table can therefore represent a placeholder. For descriptive delay summaries, the code restricted the series to positive values. For association mining, the configuration snapshot, discretized resource requests, fleet size, symptom indicators, and last observed outcome were combined in a single transaction per job.
+
+At instance grain, the pipeline reduced 920,439 usage records to 28,509 distinct collection--instance pairs across 1,533 collections. It calculated the mean and largest observed window average for each resource. It attached maximum task-event requests and the last machine in the usage group, then added capacity fields from the last machine-event record in the export order. Missing requests used maximum observed usage as a fallback, with a positive floor, and missing capacities used the sample median. A task row can span retries, movements, and changes in requested resources. Its request, usage, and capacity summaries therefore represent different aspects of its history. This table supports exploratory comparison of task-level profiles. A chronological request policy requires window-level requests aligned to the observations available at the time of each decision.
+
+\chapter{Exploratory Workload and Resource Analysis}\label{mid:descriptive}
+
+\section{Hourly roll-up and configuration drill-down}
+
+For the temporal roll-up, collection and machine events were independently grouped using the same hour function on timestamps in microseconds,
+\begin{equation}
+h(t)=\left\lfloor \frac{t-600\times 10^{6}}{3{,}600\times10^{6}}\right\rfloor.
+\label{mid:hour}
+\end{equation}
+Each side was aggregated before an outer join on the hour index. This preserves the respective event counts while aligning the two time series. The stored output spans 744 hours, indexed from zero. For example, hour zero records 41 collection schedules, 37 kills, three finishes, 15 machine additions, and 14 machine removals. The collection series represents sampled collection events, with possible repeated events for one job in a bucket. The machine series represents infrastructure events in the corresponding export. A visual coincidence between their peaks cannot identify a causal effect of machine changes on job termination.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/03_olap_rollup_hourly.png}
+\caption{Hourly collection-event and infrastructure-event counts. The upper panel comes from collection records. The lower panel uses the separate machine-event export.}
+\label{mid:hour-figure}
+\end{figure}
+
+The configuration drill-down grouped collection rows by priority tier, scheduling class, and vertical scaling mode. Its two-dimensional heatmap averages across modes within each tier--class cell (Figure~\ref{mid:drill-figure}). The numerator is the number of last recorded outcomes in the project's abnormal category, which includes \texttt{KILL}, \texttt{FAIL}, and \texttt{LOST}. Production class~0 has 750 abnormal outcomes among 4,351 collections (17.24\%), while Production class~3 has 1,019 among 1,597 (63.81\%). Monitoring class~3 has 23 among 26 (88.46\%). Reporting the counts reveals the different evidential weight of these cells. Finer cells can also differ in user mix, fleet size, and configuration, precluding an attribution to scheduling class alone.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.77\linewidth]{figures/03_olap_drilldown_heatmap.png}
+\caption{Fraction of abnormal last recorded outcomes by priority tier and scheduling class. Each cell pools vertical scaling modes. The computed fraction includes \texttt{LOST} along with kill and fail events.}
+\label{mid:drill-figure}
+\end{figure}
+
+\section{Heavy tails and the slack denominator}
+
+The exploratory stage used Tukey's fences $Q_1-1.5(Q_3-Q_1)$ and $Q_3+1.5(Q_3-Q_1)$ to flag unusual values for inspection. Fleet size illustrates a limitation of treating those flags as data errors. Three quartiles of the fleet-size distribution are all one, giving an interquartile range of zero. The 5,637 jobs with more than one observed task are therefore outside the upper fence. Fleets up to 9,999 tasks were retained. Among the 25,563 collections with positive recorded delay, the median is 0.416 seconds, the mean is 279.67 seconds, and the maximum is 82,011 seconds. The distribution gives much greater weight to long delays in an arithmetic mean than in a median.
+
+For task $i$ and resource $r$, let $q_{ir}$ be the joined request and let $\bar u_{ir}$ be its arithmetic mean usage across the observed windows. The signed slack and the pooled slack fraction are
+\begin{equation}
+s_{ir}=q_{ir}-\bar u_{ir},\qquad S_r=\frac{\sum_i s_{ir}}{\sum_i q_{ir}}.
+\label{mid:slack}
+\end{equation}
+Negative slack is retained when average use exceeds the joined request. Dividing pooled slack by pooled requests weights each task's slack ratio by the size of its request. There is no duration or simultaneity weighting at this grain. A task receives the \emph{low-utilization} indicator when either resource has average usage below 20\% of its joined request. This identifies 12,298 of 28,509 tasks (43.14\%).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Pooled request and mean-usage summaries for the telemetry task table. Units are normalized and the published quantities are rounded independently.}
+\label{mid:slack-table}
+\begin{tabularx}{\linewidth}{@{}X r r r r@{}}
+\toprule
+Resource & Requested & Mean use summed & Net slack & Slack fraction \\
+\midrule
+CPU & 420.28 & 171.58 & 248.70 & 59.18\% \\
+RAM & 266.76 & 69.70 & 197.05 & 73.87\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The pooled fractions in Table~\ref{mid:slack-table} summarize the selected task sample. The request-versus-use plots in Figure~\ref{mid:slack-figure} retain the heterogeneity hidden by those fractions. A large gap between a request and a task's average can coexist with short periods of higher usage. Tasks can also run at different times and on different machines. Recovery of aggregate slack as usable capacity would depend on timing, placement, and demand excursions.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/03_resource_slack_analysis.png}
+\caption{Requested resource quantities and mean observed use for individual tasks. The task-grain comparison is descriptive and pools observations across the task's trace history.}
+\label{mid:slack-figure}
+\end{figure}
+
+\chapter{Transformations and Descriptive Association Mining}\label{mid:association}
+
+\section{Domain bins and numeric scaling}
+
+The transformation stage constructed fleet categories that accommodated the mass at one task. Single-task jobs account for 20,109 collections (78.11\%), fleets of two to ten account for 4,466 (17.35\%), and fleets above ten account for 1,171 (4.55\%). Mean CPU and memory requests were each placed into three groups of 8,582 after ranking the observations. Rank-based discretization avoids coincident quantile cutpoints, at the cost of placing some equal values in different bins when the stable input-order tie break crosses a boundary. These are relative request categories from the observed collection population. The labels carry no fixed resource threshold outside that population. At task grain, the CPU-only utilization bins contain 6,183 rows at or below 20\%, 16,738 above 20\% through 70\%, and 5,588 above 70\%. That first count uses a single resource and includes its 20\% boundary.
+
+The numeric-scaling comparison calculated min--max scaling and standardization separately for eight stored features. For any nonconstant feature, the transformations are
+\begin{equation}
+x_{\mathrm{mm}}=\frac{x-\min(x)}{\max(x)-\min(x)},\qquad
+x_{\mathrm{z}}=\frac{x-\mu}{\sigma}.
+\label{mid:scale}
+\end{equation}
+Min--max scaling puts the fitted sample's extrema at zero and one. An extreme maximum compresses differences among ordinary observations. Standardization subtracts the sample mean and divides by the population standard deviation computed over the fitted data. It gives unbounded transformed values, with maximum fleet size reaching $z=57.459$ in this sample. For positive scheduling delays, the observed median of 0.416 seconds is only about $5.1\times 10^{-6}$ of the displayed raw range. Figure~\ref{mid:scale-figure} shows how outliers influence both views. The later nearest-neighbor comparison fits its scalers on training rows separately.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/04_normalization_comparison.png}
+\caption{Saved comparison of raw, min--max, and standardized views. The underlying rank order is preserved for the nonconstant features, while the numeric distances change.}
+\label{mid:scale-figure}
+\end{figure}
+
+\section{Mining common itemsets and interpreting rules}
+
+Each of the 25,746 job baskets combines tier, scheduling class, scheduler, scaling mode, hierarchy and machine-limit indicators, fleet size, request bins, and the last observed outcome. Eviction and task-failure items are present when their event counts are positive. Since these transactions intentionally summarize the full recorded history, rules containing symptom and outcome items describe co-occurrence within jobs. They cannot serve as submit-time decision rules.
+
+The local Apriori implementation starts from frequent singleton items and joins frequent sets at each successive length. Every candidate must have frequent immediate subsets. Support is counted by intersecting posting lists of transaction indexes for its items. The FP-Growth implementation orders frequent items by frequency, inserts ordered baskets into a prefix tree, and mines conditional prefix paths recursively. The benchmark capped both procedures at length three. In Table~\ref{mid:association-table}, the itemset keys matched at all four thresholds. The timing in Figure~\ref{mid:association-figure} reflects the Python implementations and the local execution environment.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Saved mid-semester benchmark, with both algorithms capped at itemset length three. Seconds come from the archived CSV.}
+\label{mid:association-table}
+\begin{tabularx}{\linewidth}{@{}l X r r@{}}
+\toprule
+Minimum support & Frequent itemsets & Apriori (s) & FP-Growth (s) \\
+\midrule
+10\% & 478 & 0.531 & 0.216 \\
+5\% & 624 & 0.705 & 0.187 \\
+2\% & 1,104 & 1.069 & 0.223 \\
+1\% & 1,460 & 1.226 & 0.239 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.76\linewidth]{figures/05_apriori_vs_fpgrowth_benchmark.png}
+\caption{Wall-clock measurements for the archived local benchmark. The runtime gap describes these programs and these baskets.}
+\label{mid:association-figure}
+\end{figure}
+
+A subsequent exploratory rule search used a 0.5\% support floor, itemsets of length at most four, a confidence floor of 0.30, and a lift floor of 1.2. Let $n(A)$ and $n(B)$ be counts of baskets containing all items in the antecedent and consequent respectively, and let $n(A\cup B)$ be the joint basket count. For $N$ baskets the reported measures are
+\begin{equation}
+\operatorname{supp}(A,B)=\frac{n(A\cup B)}{N},\quad
+\operatorname{conf}(A\to B)=\frac{n(A\cup B)}{n(A)},\quad
+\operatorname{lift}(A\to B)=\frac{N\,n(A\cup B)}{n(A)n(B)}.
+\label{mid:rule-metrics}
+\end{equation}
+Consider the archived rule with task eviction and best-effort batch tier on the left, and a large fleet and a recorded kill on the right. There are 234 antecedent baskets, 949 consequent baskets, and 190 joint baskets. Its support is 0.738\% and its confidence is 81.20\%. The consequent occurs in 3.69\% of all baskets. Dividing the conditional rate by that base rate gives a lift of about 22.03. This lift concerns the conjunction of a large fleet and a kill. Fleet size, the use of an eviction symptom from the same observed lifecycle, and the small joint prevalence matter when evaluating an operational interpretation.
+
+The weighted experiment repeated the rule search with $w_i=200$ for every basket. Both the numerator and denominator of weighted support are then multiplied by 200, leaving support unchanged. The resulting rule metrics agree with the unweighted run for this sample. The experiment illustrates the algebra of inverse-probability weighting when inclusion weights are equal. Comparisons that mix the job frame and the narrower usage frame require renewed attention to the population and sampling weights.
+
+\chapter{Historical Classification and Policy Estimates}\label{mid:predictive}
+
+\section{Classification target and evaluation design}
+
+The classification target marks the last recorded event types \texttt{KILL}, \texttt{FAIL}, and \texttt{LOST} as positive. The saved job table has 19,081 kills, 272 failures, and three losses, for 19,356 positive examples (75.18\%). Its 6,390 other rows include 6,323 finishes and 67 jobs whose last record is a nonterminal state. The historical outputs call the negative class ``FINISH.'' The implemented negative label includes all other last-recorded states, so its class metrics describe that broader group. Kills account for most positives, and the outcome should be read as a lifecycle category.
+
+Using random seed 42, the group shuffle split allocated 20,596 collections to training and 5,150 to test, with one row per collection. The user-frequency feature was computed from training users, with zero for users absent from training. The split permits the same user in both sets. It also permits later calendar periods to inform the training distribution. The six configuration indicators and codes were combined with fleet size, mean CPU and memory requests, two scheduling indicators, scheduling delay, and user frequency. Some inputs came from the last observed configuration or from aggregates over the job's history. Consequently, the experiment evaluates a historical classification setup. A submit-time forecast requires features drawn from the submission event and chronological evaluation.
+
+For precision $P_c$ and recall $R_c$ within class $c$, the binary macro-averaged F1 gives each label equal influence,
+\begin{equation}
+F_{1,c}=\frac{2P_cR_c}{P_c+R_c},\qquad
+F_{1,\mathrm{macro}}=\frac{F_{1,0}+F_{1,1}}{2},
+\label{mid:f1}
+\end{equation}
+with zero assigned when both components vanish. The test majority predictor was correct on 75.44\% of rows and found no negative examples. Its macro-F1 of 0.4300 highlights the limitation of accuracy in this task. The outputs report ROC-AUC and use average precision for the column labelled PR-AUC. Each metric is measured on the same random collection holdout.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Selected historical classifier results on the 5,150-row test split. Negative-class scores refer to labels coded zero.}
+\label{mid:classifier-table}
+\begin{tabularx}{\linewidth}{@{}X r r r r@{}}
+\toprule
+Model & Accuracy & Macro-F1 & Negative F1 & ROC-AUC \\
+\midrule
+Majority label & 0.7544 & 0.4300 & 0.0000 & 0.5000 \\
+Depth-six entropy tree & 0.9184 & 0.8969 & 0.8498 & 0.9752 \\
+Depth-six Gini tree & 0.9511 & 0.9336 & 0.8995 & 0.9877 \\
+Cost-complexity-pruned tree & 0.9746 & 0.9658 & 0.9484 & 0.9936 \\
+Gaussian naive Bayes & 0.8318 & 0.8079 & 0.7401 & 0.9221 \\
+$k$-NN, min--max & 0.9680 & 0.9569 & 0.9351 & 0.9941 \\
+Random forest & 0.9817 & 0.9753 & 0.9626 & 0.9969 \\
+XGBoost & 0.9817 & 0.9753 & 0.9628 & 0.9977 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Tree complexity, distance scaling, and class imbalance}
+
+The tree comparison uses two impurity functions within the same binary-tree implementation. For class proportions $p_c$, entropy is $-\sum_c p_c\log_2p_c$ and Gini impurity is $1-\sum_c p_c^2$. At depth six, the Gini fit used 56 leaves and reached macro-F1 0.9336. The entropy fit used 31 leaves and reached 0.8969. The cost-complexity comparison started with a separate unrestricted Gini tree and used a penalized objective $R(T)+\alpha |L(T)|$, with $|L(T)|$ the number of leaves and $R(T)$ the weighted leaf impurity. The unrestricted fit had 512 leaves and the pruned fit had 43 at the fixed $\alpha=0.0005$. The archived experiment evaluates this setting on the held-out sample, and its code hard-codes the value. The pruned result is a separate configuration from the two depth-limited trees.
+
+At $k=15$, nearest-neighbor macro-F1 changed from 0.9110 on the raw feature scales to 0.9569 after min--max scaling and 0.9395 after standardization. Raw differences in priority and scheduling delay can dominate smaller-valued features in Euclidean distance. The transformations change this balance, with min--max doing best among the observed configurations on the archived split. For class imbalance, assigning inverse-frequency class weights increased negative recall from 0.9391 to 0.9613 while negative precision fell from 0.7760 to 0.7562. Synthetic minority oversampling on the training fold reached recall 0.9542 and precision 0.7567. Both interventions slightly reduced negative F1 and macro-F1. The higher recall comes with more false negative-class predictions among positive cases. Synthetic interpolation in the numeric feature space can also produce fractional values for encoded categories and binary fields.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/06_roc_pr_curves_comparison.png}
+\caption{Legacy ROC and precision--recall curves for the abnormal class on the random collection holdout. The reported high discrimination is conditional on this cohort and feature definition.}
+\label{mid:curves-figure}
+\end{figure}
+
+The random forest and XGBoost both reach macro-F1 0.9753 to four decimal places (Table~\ref{mid:classifier-table}). XGBoost reaches ROC-AUC 0.9977 and average precision 0.9993 compared with 0.9969 and 0.9990 for the forest. The curves in Figure~\ref{mid:curves-figure} distinguish models on the held-out jobs drawn from the same frame. The largest user contributes 14,531 collections, of which 14,460 are last recorded as kills. This concentration, the overlap of users across the split, and the historical construction of features make user-level and forward-in-time generalization separate questions.
+
+\section{Attribution of model scores}
+
+The archived XGBoost model was evaluated through its native Tree-SHAP contribution output on the 5,150 test rows. An individual model margin decomposes as $f(x)=\phi_0+\sum_j\phi_j(x)$, where $\phi_0$ is the baseline margin and $\phi_j(x)$ is the contribution of feature $j$ for that row. For this binary logistic model, margins are on the log-odds scale. Mean absolute contribution measures the typical magnitude of a feature's contribution and allows positive and negative contributions to count equally. Mean signed contribution records the average direction on this particular test population.
+
+User frequency has mean absolute contribution 3.7474, followed by child status at 1.0700 and vertical scaling at 0.5679 (Figure~\ref{mid:shap-figure}). The first two features have signed means of $+2.1987$ and $+0.5596$. The gap between unsigned and signed summaries reflects the variation of contributions across observations. These statistics characterize how the fitted model uses its inputs, conditional on the model and data distribution. Claims that dependency or scaling settings cause terminations require information about interventions and alternative outcomes.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/07_shap_feature_importance.png}
+\caption{Mean absolute Tree-SHAP contributions across the historical test split. Values measure model-margin impact in log-odds.}
+\label{mid:shap-figure}
+\end{figure}
+
+\section{Static reclamation and candidate counts}
+
+The first policy calculation selected the 12,298 task rows with less than 20\% average utilization on at least one resource. It estimated recovery by summing each selected row's signed slack and taking half of that total. For resource $r$ and selected set $H$, the projected recovery fraction is
+\begin{equation}
+\widehat{G}_r=\frac{0.5\sum_{i\in H}(q_{ir}-\bar u_{ir})}{\sum_iq_{ir}}.
+\label{mid:reclamation}
+\end{equation}
+This calculation yields 79.49 normalized CPU units and 62.85 normalized RAM units, equivalent to 18.9\% and 23.6\% of the corresponding summed requests (Figure~\ref{mid:reclamation-figure}). Selection and scoring use the same observed task averages. The calculation contains no window-by-window demand check, so the estimate has no measured safety margin for peak usage, placement constraints, or shifts in request state.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/07_prescriptive_slack_reclamation.png}
+\caption{Archived static half-slack estimate relative to summed task requests and mean observed usage. Reclaimed units are arithmetic projections over the trace sample.}
+\label{mid:reclamation-figure}
+\end{figure}
+
+The second calculation counted 891 task rows, about 3.13\% of the task table, whose collection had a parent and whose stored task outcome was \texttt{KILL}. That count defines a candidate population for evaluating dependency-aware policies. The computation does not model changes to autoscaling settings, verify individual cascade mechanisms, or estimate how many kills would be prevented. Together, the two exercises motivate the later request-policy replay, which can compare actions over the same individual windows and quantify how often recommended requests fall below observed usage.

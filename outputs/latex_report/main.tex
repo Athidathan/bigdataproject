@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array,enumitem}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{forest}{HTML}{164B48}
+\definecolor{ink}{HTML}{202C34}
+\usepackage[colorlinks=true,linkcolor=forest,urlcolor=forest,citecolor=forest,pdfdisplaydoctitle=true,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Workload behavior and resource right-sizing in Google Borg},pdfauthor={Team 32}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt plus 1pt}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{1.8em}
+\setlist{nosep,topsep=3pt}
+\widowpenalty=10000 \clubpenalty=10000
+\renewcommand{\topfraction}{.90}\renewcommand{\bottomfraction}{.78}
+\renewcommand{\textfraction}{.09}\renewcommand{\floatpagefraction}{.71}
+\setcounter{topnumber}{3}
+\setcounter{tocdepth}{1}
+\newcommand{\phase}{Project overview}
+\newcommand{\semester}[1]{\clearpage\renewcommand{\phase}{#1}\phantomsection\addcontentsline{toc}{part}{#1}}
+\titleformat{\chapter}[display]{\normalfont\bfseries\raggedright\color{ink}}{\normalfont\sffamily\small\color{forest}\phase\hspace{1em}/\hspace{1em}Chapter \thechapter}{5pt}{\Huge}
+\titleformat{\section}{\large\sffamily\bfseries\color{forest}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries}{\thesubsection}{.6em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{16pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily Team 32 \enspace|\enspace Google Borg workload analytics}\fancyhead[R]{\small\sffamily\phase}
+\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}\sffamily\color{ink}
+{\large Analytics and Systems of Big Data}\par
+\vspace{.5em} CS5002 Theory \enspace / \enspace CS5004 Lab Practice
+\vspace{2.2cm}
+\par{\large\color{forest}Course project report}\par\vspace{.7cm}
+{\fontsize{32}{36}\selectfont\bfseries Workload behavior and\\resource right-sizing\\in Google Borg\par}
+\vspace{.7cm}
+{\Large A study of the 2019 cluster-usage trace}\par
+\vspace{.8cm}{\color{forest}\rule{.22\linewidth}{2pt}}
+\vfill
+{\large\bfseries Team 32}\par\medskip
+\begin{tabular}{@{}ll@{}}
+Athidathan K & CS23B1023\\Abish Mangal & CS23I1023\\
+Suraj Shaju & CS23I1062\\Shahul Hameed & CS23I1057
+\end{tabular}\par\vspace{.6cm}
+Instructor \enspace Dr.~B. Sivaselvan\par
+\end{titlepage}
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\chapter*{Abstract}\phantomsection\addcontentsline{toc}{chapter}{Abstract}
+A cluster scheduler needs to reserve enough CPU and memory to accommodate a task's demand while leaving room for other work. We studied this decision using sampled job events, task events and usage measurements from Google's May 2019 Borg trace. At midsemester we constructed separate job and task tables, measured the difference between resource requests and average usage, mined workload associations, and classified recorded job endings. Among the 28,509 tasks with telemetry, the aggregate gaps were 59.18\% of requested CPU and 73.87\% of requested RAM. These retrospective estimates motivated a second experiment in which a recommendation could use only the observations already available at decision time.
+
+For the end-semester investigation we rebuilt the relevant cohorts in PySpark. Vertical itemset mining reproduced the supports found by FP-Growth. A neural classifier using six submission-time attributes achieved macro-F1 of 0.829 on 4,688 later jobs. Early task profiles grouped workloads with different resource behavior, although two jobs supplied 916 of the 918 validation profiles. Finally, we replayed a genetically selected policy on 144,392 later windows with active placements. Using six completed windows, their 95th percentile, and 10\% headroom for each resource saved 4.79\% of CPU and 15.52\% of RAM request-seconds. The fractions of windows exceeding the recommendation rose by 0.247 and 0.055 percentage points, respectively. These estimates concern observed window-average demand in the sampled tasks. Changes in actual throughput, peak memory pressure, and machine-level packing would require additional measurements.
+\tableofcontents
+\clearpage\pagenumbering{arabic}
+\semester{Midsemester investigation}
+\input{chapters/foundations}
+\input{chapters/midsem}
+\semester{End-semester investigation}
+\input{chapters/engineering}
+\input{chapters/endsem_rules}
+\input{chapters/endsem_models}
+\input{chapters/endsem_policy}
+\input{chapters/synthesis}
+\clearpage\renewcommand{\phase}{References}
+\phantomsection\addcontentsline{toc}{chapter}{References}
+\renewcommand{\bibname}{References}
+\begin{thebibliography}{10}
+\bibitem{trace} J.~Wilkes et al. \emph{Google cluster-usage traces v3}. Dataset specification and field definitions accompanying the May 2019 release. \url{https://github.com/google/cluster-data/blob/master/ClusterData2019.md}.
+\bibitem{borg} A.~Verma et al. Large-scale cluster management at Google with Borg. \emph{EuroSys}, 2015. \url{https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/}.
+\bibitem{apriori} R.~Agrawal and R.~Srikant. Fast algorithms for mining association rules. \emph{VLDB}, 1994. \url{https://www.vldb.org/conf/1994/P487.PDF}.
+\bibitem{fpgrowth} J.~Han, J.~Pei, and Y.~Yin. Mining frequent patterns without candidate generation. \emph{ACM SIGMOD}, 2000. \url{https://doi.org/10.1145/342009.335372}.
+\bibitem{eclat} M.~J. Zaki. Scalable algorithms for association mining. \emph{IEEE Transactions on Knowledge and Data Engineering}, 12(3), 2000. \url{https://doi.org/10.1109/69.846291}.
+\bibitem{holland} J.~H. Holland. \emph{Adaptation in Natural and Artificial Systems}. University of Michigan Press, 1975.
+\bibitem{spark} Apache Spark. \emph{Machine Learning Library Guide}, version 4.3.0. \url{https://spark.apache.org/docs/4.3.0/ml-guide.html}.
+\bibitem{shap} S.~M. Lundberg and S.-I. Lee. A unified approach to interpreting model predictions. \emph{Advances in Neural Information Processing Systems}, 2017.
+\end{thebibliography}
+\clearpage\appendix\renewcommand{\phase}{Reference appendix}
+\chapter{Original midsemester submission}\label{app:original}
+The following 25 pages is the submitted midsemester document, in its original order and page dimensions. Its figures and terminology record the project as presented at that review. The preceding chapters provide the integrated analysis and the subsequent checks on timing, labels, and policy interpretation.
+\clearpage
+% Include the archive at its original size, with no added header or page number.
+% Primitive page inclusion works in stock pdfLaTeX without an extra PDF package.
+% The submission build appends the original interactive PDF pages with pypdf.
+\ifdefined\externalarchive\else
+\pdfximage{reference/Team32_MidSemreview.pdf}
+\edef\archivecount{\the\pdflastximagepages}
+\newcount\archivepage \archivepage=1
+\begingroup
+\pdfhorigin=0pt \pdfvorigin=0pt
+\loop
+  \pdfximage page \the\archivepage {reference/Team32_MidSemreview.pdf}
+  \setbox0=\hbox{\pdfrefximage\pdflastximage}
+  \pdfpagewidth=\wd0 \pdfpageheight=\dimexpr\ht0+\dp0\relax
+  \csname tex_shipout:D\endcsname\box0
+  \advance\archivepage by 1
+\ifnum\archivepage<\numexpr\archivecount+1\relax\repeat
+\endgroup
+\fi
+\end{document}

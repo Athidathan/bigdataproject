@@ -1,0 +1,144 @@
+@page {
+    size: A4;
+    margin: 16mm 14mm 16mm 14mm;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.5;
+    color: #24292e;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    font-size: 20pt;
+    color: #0f2d59;
+    border-bottom: 2px solid #0f2d59;
+    padding-bottom: 8px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    page-break-after: avoid;
+}
+
+h2 {
+    font-size: 14pt;
+    color: #1a4980;
+    border-bottom: 1px solid #d0d7de;
+    padding-bottom: 5px;
+    margin-top: 24px;
+    margin-bottom: 10px;
+    page-break-after: avoid;
+}
+
+h3 {
+    font-size: 11.5pt;
+    color: #2d3748;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    page-break-after: avoid;
+}
+
+h4 {
+    font-size: 10.5pt;
+    color: #4a5568;
+    margin-top: 12px;
+    margin-bottom: 4px;
+    page-break-after: avoid;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 8px;
+    text-align: justify;
+}
+
+ul, ol {
+    margin-top: 0;
+    margin-bottom: 8px;
+    padding-left: 22px;
+}
+
+li {
+    margin-bottom: 4px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 10px;
+    margin-bottom: 14px;
+    font-size: 8.5pt;
+    page-break-inside: avoid;
+}
+
+th, td {
+    border: 1px solid #d0d7de;
+    padding: 5px 8px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background-color: #f1f4f8;
+    font-weight: 600;
+    color: #1a202c;
+}
+
+tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+pre, code {
+    font-family: "Consolas", "Courier New", monospace;
+}
+
+code {
+    font-size: 9pt;
+    background-color: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0969da;
+}
+
+pre {
+    background-color: #f6f8fa;
+    border: 1px solid #e1e4e8;
+    border-radius: 4px;
+    padding: 10px;
+    font-size: 8pt;
+    line-height: 1.35;
+    overflow-x: auto;
+    page-break-inside: avoid;
+}
+
+pre code {
+    background: transparent;
+    padding: 0;
+    color: #24292e;
+}
+
+blockquote {
+    border-left: 4px solid #0969da;
+    margin: 10px 0;
+    padding: 4px 12px;
+    color: #4a5568;
+    background-color: #f8fafc;
+}
+
+img {
+    max-width: 95%;
+    height: auto;
+    display: block;
+    margin: 10px auto;
+    page-break-inside: avoid;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 20px 0;
+}

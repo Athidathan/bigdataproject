@@ -1,0 +1,68 @@
+# Local environments, caches, and editor files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+.gcloud/
+application_default_credentials.json
+service-account.json
+*-service-account.json
+*.pem
+*.key
+*.p12
+
+# Raw exports and generated row-level data
+/BigQueryExports/*.csv
+/BigQueryExports/*.csv.gz
+/BigQueryExports.zip
+*.parquet
+/outputs/tables/02_job_level_features.csv
+/outputs/tables/02_task_level_features.csv
+/endsem_results/data/job_baskets
+/endsem_results/data/job_examples
+/endsem_results/data/task_profiles
+/endsem_results/data/task_windows
+/endsem_results/classification/test_predictions.csv
+/endsem_results/clustering/*_assignments.csv
+/endsem_results/clustering/retrospective_flags.csv
+/endsem_results/optimization/timeline.csv
+
+# Local experiment artifacts
+*.log
+/metastore_db/
+/spark-warehouse/
+/endsem_results/fixture/
+/outputs/trained_models.pkl
+
+# Duplicate report exports and archives
+/src.zip
+/report.html
+/Google_Cluster_2019_Analytics_0_79185300_1792936888.pdf
+/endsem_results/Part_II_Endsem.pdf
+/endsem_results/Team32_Endsem_Report.pdf
+/endsem_results/endsem_report.html
+/outputs/latex_report/Team32_LaTeX_Source.zip
+
+# LaTeX build intermediates
+/outputs/latex_report/*.aux
+/outputs/latex_report/*.fls
+/outputs/latex_report/*.fdb_latexmk
+/outputs/latex_report/*.out
+/outputs/latex_report/*.synctex.gz
+/outputs/latex_report/*.toc
+/outputs/latex_report/.submission-*.pdf
+/outputs/latex_report/tmp*/

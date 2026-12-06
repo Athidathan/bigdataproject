@@ -1,0 +1,44 @@
+{
+  "job_baskets": {
+    "rows": 25746
+  },
+  "job_boundaries_us": [
+    1936798185775,
+    2300480176543
+  ],
+  "job_before_boundary_purge": 23430,
+  "job_examples": {
+    "rows": 23394,
+    "split": {
+      "validation": 4674,
+      "test": 4688,
+      "train": 14032
+    }
+  },
+  "usage_raw_rows": 920439,
+  "usage_after_interval_checks": 892676,
+  "window_boundaries_us": [
+    847200000000,
+    1913427000000
+  ],
+  "task_windows": {
+    "rows": 720970,
+    "split": {
+      "validation": 146533,
+      "test": 144392,
+      "train": 430045
+    }
+  },
+  "profile_boundaries_us": [
+    2421300000000,
+    2430900000000
+  ],
+  "task_profiles": {
+    "rows": 18047,
+    "split": {
+      "validation": 918,
+      "test": 6579,
+      "train": 10550
+    }
+  }
+}

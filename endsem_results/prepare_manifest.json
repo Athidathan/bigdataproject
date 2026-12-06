@@ -1,0 +1,20 @@
+{
+  "stage": "prepare",
+  "elapsed_s": 83.69,
+  "python": "3.13.17",
+  "spark": "4.3.0",
+  "master": "local[4]",
+  "seed": 42,
+  "java": "17.0.10",
+  "inputs": {
+    "BigQueryExports\\collection_events_s.csv": "c5ffa4206d154dc59c4055a35951137ac52485f052c0d5f3408342d1bf800e19",
+    "BigQueryExports\\instance_events_s.csv": "ca741dd3b78f5a5038d93d1da30abeee3e5a43e7a2e18114d7d124827003b0ec",
+    "BigQueryExports\\instance_usage_s.csv": "e12118db4c4f71a7c11e9e51261796a7187b495572d737e2c4122811ed77d40c",
+    "BigQueryExports\\machine_attributes_s.csv": "75be85d6e768c85ffd231ce07a64538601dcff8d162acc7c191807f376d9b674",
+    "BigQueryExports\\machine_events_s.csv": "11eb3eab529f39b3e26cfbb9d104e49cc915bf76cdb1c43c68b941fd103306bf",
+    "BigQueryExports\\sampled_jobs.csv": "c5abe87d31c41fa6397da5731be5cfe0b6fe496e8c84f31417574a6dbfa9e1ea",
+    "BigQueryExports\\sampled_machine_ids.csv": "ac9336efc0f7baa50d96a3dc3181f1da922ef81b8e09f20bd4efca083c8a656f",
+    "outputs\\tables\\02_job_level_features.csv": "6682df4d973e4b4bffc478e9eb938adeeacf5b997d1b486ad00b5c93f12bb72b",
+    "outputs\\tables\\02_task_level_features.csv": "eef49a90d872d52f3563bbd17fcff29fd49b28803252eab904c504ae0da12dac"
+  }
+}

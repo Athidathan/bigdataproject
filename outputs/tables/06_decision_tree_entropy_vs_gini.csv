@@ -1,0 +1,3 @@
+Criterion,Test Accuracy,Test Macro-F1,ROC-AUC,Max Depth,Leaves
+Information Gain / Entropy (ID3),0.9184,0.8969,0.9752,6,31
+Gini Impurity (CART),0.9511,0.9336,0.9877,6,56

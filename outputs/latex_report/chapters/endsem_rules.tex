@@ -1,0 +1,167 @@
+\chapter{Frequent job patterns with ECLAT}
+\label{chap:endsem-rules}
+
+\section{A fixed population for comparison}
+
+The midsemester analysis used level-wise Apriori and FP-Growth to ask which
+job attributes recur together in the sampled Borg workload~\cite{midsem}.
+The end-semester extension keeps the original basket definitions so that changes in mining
+strategy can be assessed against the same observations. It adds a vertical
+ECLAT search, checks support counts against Spark ML FP-Growth, and examines
+what a shorter representation can preserve when the itemset-length cap is
+removed. These are descriptive summaries of the sampled jobs. Their baskets
+include lifecycle information that becomes available after submission.
+
+Each of the 25,746 distinct collections contributes exactly one basket. A
+basket contains field-qualified items for priority tier, scheduling class,
+autoscaling mode, scheduler, parent status, machine-limit status, fleet-size
+bin, CPU-request bin, RAM-request bin, and the recorded job outcome.
+Eviction and failure symptoms appear when the corresponding task-level
+indicator is present. Preserving the original fleet categories and
+rank-based request terciles avoids moving jobs between bins during the
+comparison. Field prefixes also keep values from different attributes
+distinct. Deduplicating within each basket ensures that an item receives at
+most one vote per job regardless of how many events or tasks the collection
+generated.
+
+For an itemset \(X\), let \(T(X)\) be the set of basket identifiers that
+contain every item in \(X\). The support count is \(c(X)=|T(X)|\), and the
+support fraction is \(c(X)/N\), where \(N=25{,}746\). At minimum support
+\(s\), an itemset is frequent when \(c(X)\geq \lceil sN\rceil\). The
+comparison uses integer counts throughout. In the source job table the
+sampling weight is constant, so multiplying all counts by this weight
+would cancel in the support fractions. The denominator remains the observed
+job population. Correlations among related jobs and the trace's sampling
+design limit broader interpretation of the frequencies.
+
+\section{Vertical support counting}
+
+Apriori joins frequent sets of a given length to form larger candidates,
+then uses the downward-closure property to prune candidates with an
+infrequent subset~\cite{apriori}. The midsemester implementation already
+accelerated support counting with posting-list intersections. ECLAT
+extends the intersection approach into a depth-first traversal of ordered
+prefix classes~\cite{eclat}. Spark assigns a distinct identifier to
+each basket and forms an integer bitmap for each item, with one bit per
+matching basket. Bitwise OR combines postings for the same item, and a
+population count supplies the singleton support. The driver sorts the
+frequent singleton postings, broadcasts the index, and distributes the
+root prefixes across four Spark partitions.
+
+At a prefix \(P\), each extension is represented by the bitmap of the
+baskets that contain it. Extending \(P\cup\{a\}\) by \(b\) requires a
+single intersection.
+\begin{equation}
+T(P\cup\{a,b\}) =
+  T(P\cup\{a\})\cap T(P\cup\{b\}),
+\qquad
+c(P\cup\{a,b\}) = |T(P\cup\{a,b\})|.
+\label{eq:eclat-support}
+\end{equation}
+\noindent Every further extension has support at or below that count.
+Below-threshold branches are discarded, and successive extensions use
+only later items in the canonical order to avoid duplicate enumeration.
+FP-Growth represents co-occurrences with a compressed tree and grows
+patterns from conditional trees~\cite{fpgrowth}. Agreement between
+these counting strategies checks both pattern membership and support.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Capped mining benchmark on the same job baskets. The singleton,
+pair and triple counts and all integer supports agreed between methods.
+Totals also match the archived midsemester checkpoints.}
+\label{tab:eclat-benchmark}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Support & Min. jobs & Singles & Pairs & Triples & Total
+  & ECLAT (s) & FP-Growth (s) \\
+\midrule
+10\% & 2,575 & 20 & 115 & 343   & 478   & 20.67 & 2.12 \\
+ 5\% & 1,288 & 24 & 154 & 446   & 624   & 20.28 & 0.78 \\
+ 2\% &   515 & 26 & 232 & 846   & 1,104 & 21.21 & 0.63 \\
+ 1\% &   258 & 30 & 274 & 1,156 & 1,460 & 20.46 & 0.58 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:eclat-benchmark} reports one wall-clock measurement per
+algorithm and threshold on cached baskets, with the run order alternating
+between methods. Timings include the algorithm stages and collection of
+results at the driver. In the capped benchmark ECLAT stops at length three,
+while the Spark FP-Growth implementation enumerates all lengths and its
+output is filtered afterward. FP-Growth ran faster at every tested
+threshold in this setup, including the uncapped 10\% run, which took
+20.94 seconds for ECLAT and 0.60 seconds for FP-Growth. The single-run
+measurements combine algorithm work, scheduling, Python and JVM overhead,
+and result collection. They provide performance evidence for the tested
+implementations on this workload. A scalability analysis would require
+repeated runs and larger populations to separate startup costs from
+search and transfer costs. Lowering the support floor from 10\% to 1\%
+raised the number of triples from 343 to 1,156, accounting for most of
+the expansion in the capped inventory. Their increasing number makes
+support-aware pruning and concise descriptions useful even for this
+relatively small item vocabulary.
+
+\section{Closed and maximal representations}
+
+Removing the three-item cap at 10\% support exposed 3,113 frequent
+itemsets, with observed lengths up to ten. Of these, 1,368 are closed and
+17 maximal. A frequent itemset is closed if every proper superset has a
+smaller support count. It is maximal if every proper superset is
+infrequent. Every maximal frequent itemset is therefore closed. In a
+downward-closed family, it suffices to inspect one-item extensions. If
+a frequent proper superset exists, at least one immediate extension is
+frequent. If the proper superset has the same count, the counts of all
+intermediate extensions must also agree.
+
+The closed representation retains exact supports. For each frequent
+\(X\), at least one closed superset has its count, and no superset
+can have a larger count. The full support map can therefore be recovered
+from the closed sets by
+\begin{equation}
+c(X)=\max\{c(C)\mid C\text{ is closed and }X\subseteq C\}.
+\label{eq:closed-support}
+\end{equation}
+\noindent For example, the pair High CPU request and Medium RAM request
+appears in 3,998 baskets. Adding No Machine Limit preserves all 3,998,
+and this extension is closed. The pair's count can thus be recovered
+even when the pair itself is omitted from the closed export. The maximal
+representation recovers which sets are frequent by taking subsets of
+each maximal pattern. Its counts have a different use. For example,
+Batch Scheduler with No Machine Limit is maximal and has support count
+2,811. The closed Batch Scheduler singleton has count 2,832 and
+accounts for 21 additional baskets beyond that maximal pattern. The
+17 maximal patterns give a compact map of the frequency boundary, while the
+1,368 closed patterns allow later support and rule calculations.
+
+\section{An outcome association and its scope}
+
+The descriptive rule search considers itemsets of length two or three
+with at least 1\% support and a single \texttt{KILL} or \texttt{FAIL}
+consequent. It ranks by lift and then by joint count and canonical item
+order. The observed leader is High CPU request and Medium RAM request
+implying \texttt{KILL}. For antecedent \(A\) and consequent \(B\), the
+three measures used here are
+\[
+\operatorname{support}=\frac{c(A\cup B)}{N},\quad
+\operatorname{confidence}=\frac{c(A\cup B)}{c(A)},\quad
+\operatorname{lift}=\frac{N\,c(A\cup B)}{c(A)c(B)}.
+\]
+\noindent The joint pattern occurs in 3,980 baskets, the antecedent in
+3,998, and the consequent in 19,081. These counts yield 15.46\% support,
+99.55\% confidence, and lift 1.3432 against a 74.11\% background
+prevalence of \texttt{KILL}. Only 18 antecedent jobs have a different
+recorded outcome. The background prevalence explains much of the high
+confidence. The lift describes enrichment in the sampled population.
+The rule was selected on the same baskets used to estimate its measures,
+and a recorded kill can arise from normal cancellation. A claim about
+prospective transfer would require later jobs, and a claim about the
+effect of changing requests would require an intervention design.
+
+An independent audit rebuilt the baskets from the saved midsemester job
+features, counted subsets directly, recomputed the closed and maximal
+sets, and matched the exact exported support maps. It also recovered the
+same leading rule and all three underlying counts. The complete support
+maps and rule counts in \path{endsem_results/association/} retain the
+evidence needed to examine other thresholds and consequents.

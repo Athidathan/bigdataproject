@@ -1,0 +1,20 @@
+Table,Attribute,Type,Description
+collection_events,collection_id,Nominal (ID),Unique identifier of job/collection
+collection_events,time,"Continuous (Ratio, us)",Event timestamp in microseconds
+collection_events,type,Nominal (Categorical),"State change enum (SUBMIT, SCHEDULE, KILL, etc.)"
+collection_events,priority,Ordinal (0-450),Job preemption priority tier
+collection_events,scheduling_class,Ordinal (0-3),Task latency sensitivity / QoS
+collection_events,user,Nominal (Hashed),Anonymized user identifier
+collection_events,parent_collection_id,Nominal (Nullable ID),Parent job ID; null = root job
+collection_events,vertical_scaling,Ordinal (1-3),"Autoscaler policy (OFF, CONSTRAINED, FULLY_AUTO)"
+collection_events,scheduler,Binary (0/1),"0=Default scheduler, 1=Batch scheduler"
+collection_events,max_per_machine,Discrete (Count),Anti-affinity limit; null = no limit
+instance_events,instance_index,Discrete (Index),Task index within collection
+instance_events,req_cpus,Continuous (Normalized GCU),Requested CPU cores (normalized)
+instance_events,req_mem,Continuous (Normalized RAM),Requested memory fraction (0.0 to 1.0)
+instance_usage,avg_cpus,Continuous (GCU-s/s),Actual CPU rate over 5-minute window
+instance_usage,avg_mem,Continuous (Normalized RAM),Actual memory used (0.0 to 1.0)
+instance_usage,assigned_memory,Continuous (Normalized RAM),Kernel cgroup assigned limit
+machine_events,cap_cpus,Continuous (Normalized GCU),Host physical CPU capacity
+machine_events,cap_mem,Continuous (Normalized RAM),Host physical RAM capacity
+machine_attributes,deleted,Binary,Whether machine attribute was deleted

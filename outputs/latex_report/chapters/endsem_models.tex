@@ -1,0 +1,210 @@
+\chapter{Predicting recorded job outcomes at submission}
+\label{est:classification}
+
+\section{Prediction time and chronological cohort}
+
+The prediction task is to distinguish a recorded \texttt{FINISH} from a recorded terminal event of type \texttt{KILL}, \texttt{FAIL}, or \texttt{LOST}. We refer to the latter group as non-FINISH and set its binary label to one. Each observation is one job collection. At its first submission, a model sees priority, scheduling class, scheduler, the vertical-scaling setting, whether a parent collection was recorded, and whether a machine limit was recorded. The outcome becomes known later from collection events. The event codes in the positive class group several ways in which execution can end, including explicit kills. The experiment therefore measures the predictability of a recorded terminal event type. It estimates neither the chance of an infrastructure fault nor a time-to-failure distribution.
+
+Spark removed duplicate collection events, identified the earliest \texttt{SUBMIT}, and resolved its metadata to one record per collection. It retained jobs with complete modeling fields and a single allowed terminal type at the latest observed timestamp, with the outcome time at or after submission. A job with conflicting submission records or an unresolved latest state could not enter the cohort. From the 23,430 qualifying jobs, the run assigned disjoint chronological periods using submission-time boundaries of \(1\,936\,798\,185\,775\) and \(2\,300\,480\,176\,543\) trace microseconds. The outcome also had to resolve within the submission period. This rule discarded 36 jobs whose outcomes crossed a boundary and ensured that the training labels were already observable before the later periods began.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Outcome composition after enforcing chronological label availability. The positive class combines \texttt{KILL}, \texttt{FAIL}, and \texttt{LOST}. The retained cohort contains zero \texttt{LOST} outcomes.}
+  \label{est:class-cohort}
+  \begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+    \toprule
+    Period & Jobs & FINISH & KILL & FAIL & Positive share \\
+    \midrule
+    Training   & 14,032 & 4,803 & 9,153 & 76 & 65.77\% \\
+    Validation &  4,674 &   356 & 4,301 & 17 & 92.38\% \\
+    Test       &  4,688 &   340 & 4,268 & 80 & 92.75\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Table~\ref{est:class-cohort} shows a substantial change in outcome prevalence across periods. Accuracy consequently rewards a model that predicts the positive class even when it misses every \texttt{FINISH}. The cohort also excludes jobs lacking an observable terminal event, including jobs whose completion falls outside the export. All subsequent error estimates are conditional on the retained sample and its definition of a resolved outcome.
+
+\section{Feature representation, models, and selection}
+
+The pipeline fit each transformation using the training rows only. It standardized priority using a training mean of \(191.6932\) and sample standard deviation of \(34.2446\). It indexed the three categorical fields by their training vocabularies and one-hot encoded them with a reserved unknown level. Scheduling class had four observed levels, scheduler had two, and vertical scaling had three. Adding the three reserved levels, the standardized priority, and the two unscaled binary indicators yielded 15 inputs. Collection and user identifiers, submit and outcome timestamps, later event counts, and measured usage were excluded from this vector. The anonymized user identifier was retained separately to identify test jobs from users absent in training.
+
+The multilayer perceptron (MLP) mapped the input vector \(x\) through one hidden layer and a two-unit softmax output. Its hidden activations \(h\), logits \(\ell\), and fitted scores \(\widehat p_c\) are given by
+\begin{equation}
+  h = \sigma(W_1x+b_1), \qquad
+  \ell = W_2h+b_2, \qquad
+  \widehat p_c = \frac{\exp(\ell_c)}{\exp(\ell_0)+\exp(\ell_1)},
+  \quad c\in\{0,1\},
+  \label{est:class-softmax}
+\end{equation}
+where \(\sigma\) is the sigmoid activation. Spark 4.3.0 fit the \(15\)--\(8\)--\(2\) and \(15\)--\(16\)--\(2\) architectures with cross-entropy, L-BFGS, seed 42, a block size of 128, and a maximum of 100 iterations. The predicted class was the one with the larger fitted score.
+
+Three training-only baselines establish what can be achieved with simpler rules. The majority classifier predicted non-FINISH for every row and assigned the training prevalence as its constant positive score. A depth-five decision tree selected binary splits by reductions in Gini impurity, \(1-\sum_c p_c^2\), and used the class fractions in its terminal leaf for scoring. Gaussian naive Bayes estimated independent per-class feature means and variances by Spark aggregation, added \(10^{-9}\) to each variance, and combined the Gaussian log densities with training class priors. Its positive ranking score was the class log-odds, which preserves ordering when posterior normalization saturates numerically.
+
+We selected the MLP width on validation macro-F1. With \(P_c\) and \(R_c\) denoting the precision and recall when treating class \(c\) as the class of interest, Equation~\ref{est:macro-f1} weights the two labels equally.
+\begin{equation}
+  \operatorname{macroF1} =
+  \frac{1}{2}\sum_{c=0}^{1}\frac{2P_c R_c}{P_c+R_c}.
+  \label{est:macro-f1}
+\end{equation}
+Undefined class precision, recall, and F1 from zero denominators were set to zero in the reported metrics. The eight-unit model scored \(0.829245\) on validation, compared with \(0.827840\) for sixteen units. The prespecified rule would also have preferred the smaller width in an exact tie. The selected training fit and the baseline fits were used directly on the test period. Neither validation labels nor test labels were included in the fit.
+
+\section{Test errors and variation across users}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Chronological classification performance. Test columns summarize the same 4,688 jobs for all reported fits. PR-AUC uses trapezoidal integration and AP is average precision. Specificity is recall for \texttt{FINISH}.}
+  \label{est:class-performance}
+  \begin{tabularx}{\linewidth}{@{}Xrrrrrrr@{}}
+    \toprule
+    & Val.\ F1 & \multicolumn{6}{c}{Held-out test} \\
+    \cmidrule(l){3-8}
+    Model & Macro & Acc. & Macro-F1 & Spec. & ROC & PR & AP \\
+    \midrule
+    Majority    & .4802 & .9275 & .4812 & .0000 & .5000 & .9637 & .9275 \\
+    Gini tree   & .8034 & .9473 & .7996 & .6118 & .9711 & .9978 & .9972 \\
+    Gaussian NB & .7997 & .9360 & .8068 & .8147 & .9591 & .9466 & .9962 \\
+    MLP [8]     & .8292 & .9524 & .8290 & .7088 & .9767 & .9982 & .9980 \\
+    MLP [16]    & .8278 & -- & -- & -- & -- & -- & -- \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The selected MLP gave the highest test macro-F1 among the evaluated fits. Its confusion matrix, with actual rows and predicted columns ordered FINISH then non-FINISH, was
+\[
+  \begin{pmatrix}
+    241 & 99 \\
+    124 & 4224
+  \end{pmatrix}.
+\]
+For \texttt{FINISH}, precision, recall, and F1 were \(0.6603\), \(0.7088\), and \(0.6837\). For non-FINISH they were \(0.9771\), \(0.9715\), and \(0.9743\). Of the 124 missed positives, 119 were kills and five were failures. Gaussian naive Bayes correctly recognized 277 of 340 finishes, compared with 241 for the MLP, and missed 237 positives. That difference in error balance matters if identifying finishes carries a different operational cost. The majority baseline obtained 92.75\% accuracy with zero specificity. Its AP equals the positive prevalence, while its trapezoidal PR-AUC is higher because the single score threshold is joined to the curve endpoint. The two summaries use different interpolation conventions. The ROC-AUC of \(0.5\) captures the absence of ranking discrimination for the constant score.
+
+Of the 4,688 test jobs, 4,674 came from users present in training. The MLP achieved macro-F1 \(0.8292\) and ROC-AUC \(0.9771\) on these records. Among 14 unseen-user jobs it correctly classified all three finishes and eight of eleven positives, for macro-F1 \(0.7544\) and ROC-AUC \(0.8788\). The unseen-user result rests on too few observations to establish out-of-user generalization. The two groups differ in positive prevalence and can also differ in their scheduling metadata. User presence here is an evaluation stratum. Even without a user feature, correlated submission settings can remain informative about a recurring workload.
+
+\section{Individual scores and sensitivity}
+
+Figure~\ref{est:class-execution} shows the captured execution output. The earliest correctly classified positive is job \texttt{398072798248}, a \texttt{KILL} whose \texttt{FINISH} and non-FINISH scores were \(0.0014\) and \(0.9986\). It had priority 200, scheduling class 1, scheduler 0, vertical-scaling code 2, a recorded parent, and no machine-limit flag. The earliest error is job \texttt{398076371032}, also a \texttt{KILL}. It had priority 200, scheduling class 3, scheduler 0, vertical-scaling code 3, no recorded parent, and no machine-limit flag. The model assigned scores of \(0.6772\) to \texttt{FINISH} and \(0.3228\) to non-FINISH.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.86\linewidth]{figures/prediction_screenshot.png}
+  \caption{Browser capture of the executed Spark scoring output, including both observed submission vectors and scores for the two classes.}
+  \label{est:class-execution}
+\end{figure}
+
+For each case we rescored the same five other inputs after changing priority from 200 to 119. Each altered six-field combination occurs in training. For the first job the non-FINISH score decreased to \(0.9409\), a change of \(-0.0576\), and the prediction stayed positive. For the error case it increased to \(0.9697\), a change of \(+0.6469\), and the label flipped. The shifts in opposite directions are compatible with the hidden layer conditioning its response to priority on the other inputs. This exercise measures sensitivity of the fitted decision function. Changing a real job's priority could alter scheduling or interact with unobserved job attributes, so the score change supplies no estimate of an intervention on outcome. The softmax values have also undergone no separate calibration assessment.
+
+From the project root, \texttt{python -m endsem.run full classification} runs the experiment from the prepared Parquet data. The stage saves aggregate metrics and the paired score columns for all 18,752 model--job records. The independent review reconstructed all retained submission features and labels, then matched each exported test score to its job and reproduced the overall and grouped metrics. Validation scores were checked from the saved confusion aggregates.
+
+\chapter{Clustering early task utilization}
+\label{est:clustering}
+
+\section{Active-placement windows and early profiles}
+
+The clustering experiment asks whether early CPU and RAM usage distinguish recurring types of task behavior. The observation is one task instance, identified by collection and instance index. Its input consists of the first three eligible windows of its earliest qualifying execution episode. This profile is available at the end of the third window. The model consequently describes tasks that supply enough coherent telemetry after an eligible placement. Short tasks, tasks with gaps, and tasks without an observable request state can be underrepresented.
+
+The same active-placement preparation used for the reservation replay aligns each usage interval with the last event at or before its start. An eligible interval has positive CPU and RAM requests, an active placement state, and a matching machine when the placement event specifies one. The preparation excludes windows with a task event strictly inside the interval so that one request and placement state applies. Duplicate telemetry is removed and ambiguous or overlapping usage intervals are excluded. Adjacent retained windows continue an episode only across a common machine and lifecycle segment with no gap. A chronological cut can break an episode if a straddling window is discarded. These eligibility checks concern complete recorded windows and their as-of request state. They describe a retrospective data construction at the observation cutoff.
+
+For resource \(r\in\{\mathrm{CPU},\mathrm{RAM}\}\), let \(u_{rj}\) be the average observed use and \(q_{rj}\) the request aligned to window \(j\). Equation~\ref{est:cluster-features} defines the mean and population standard deviation of the three dimensionless ratios.
+\begin{equation}
+  \rho_{rj}=\frac{u_{rj}}{q_{rj}}, \qquad
+  m_r=\frac{1}{3}\sum_{j=1}^{3}\rho_{rj}, \qquad
+  v_r=\sqrt{\frac{1}{3}\sum_{j=1}^{3}(\rho_{rj}-m_r)^2}.
+  \label{est:cluster-features}
+\end{equation}
+We calculate each ratio within its own window. We then combine the CPU mean and standard deviation with the corresponding RAM statistics to form a four-dimensional vector. Each completed window receives equal weight. A mean above one indicates that average use exceeded the aligned request on this scale.
+
+The independently reconstructed final cohort contains 18,047 tasks in all. Cutoff times below \(2\,421\,300\,000\,000\) trace microseconds contributed 10,550 training profiles. The interval from that cutoff up to, but excluding, \(2\,430\,900\,000\,000\) contributed 918 validation profiles. At or above the latter cutoff were 6,579 test profiles. This is a split by task observation time. At the second boundary 3,533 profiles from a single job shared the same cutoff, so all moved to test together. The resulting counts depart from the nominal quantile proportions.
+
+\section{Distance geometry and model comparison}
+
+For feature \(j\), the coordinate entering the algorithms was \(z_j=(x_j-\bar x_{j,\mathrm{train}})/s_{j,\mathrm{train}}\), using the training sample standard deviation. This keeps the three-window variability coordinates from becoming secondary merely because their raw scales are smaller. Spark k-means uses parallel \(k\)-means initialization followed by iterative nearest-center assignment and centroid updates. Bisecting k-means starts with the training population as a single group and recursively splits groups into two. We evaluated both procedures at \(k=2,\ldots,6\) with seeds 42, 43, and 44, using a maximum of 20 iterations and Euclidean fitting distance.
+
+For evaluation set \(S\), assigned cluster \(\widehat c_i\), and fitted center \(\mu_c\), the within-cluster sum of squared errors (WSSSE) is
+\begin{equation}
+  \operatorname{WSSSE}(S)=\sum_{i\in S}\|z_i-\mu_{\widehat c_i}\|_2^2 .
+  \label{est:cluster-wssse}
+\end{equation}
+The squared-Euclidean silhouette uses \(a_i\), the mean squared distance from \(i\) to the other observations assigned to its cluster, and \(b_i\), the smallest such mean to an alternative occupied cluster. Its point score is \((b_i-a_i)/\max(a_i,b_i)\) and the reported coefficient is the mean over observations. By convention, a singleton assignment contributes zero. Squared distances can be calculated exactly from each cluster's count, vector sum, and sum of squared norms. This permits scoring each validation profile without storing a full distance matrix for each fit.
+
+Selection maximized mean validation silhouette across the three complete fits, with smaller \(k\), higher mean pairwise adjusted Rand index (ARI), and algorithm name as successive tie breakers. ARI checks whether independently seeded solutions co-assign pairs of tasks after adjusting for chance. Its comparison is unaffected by a permutation of cluster labels. The highest-validation seed in the chosen model family was carried forward, with lower seed breaking an exact tie. The training and validation WSSSE measures were logged alongside silhouette so that reducing distances to centers could be distinguished from separating groups in the validation population.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Validation comparison across three seeds per setting. Silhouette entries show mean and population standard deviation across seeds. ARI is the mean of the three pairwise seed comparisons.}
+  \label{est:cluster-grid}
+  \begin{tabularx}{\linewidth}{@{}lXrrXrr@{}}
+    \toprule
+    & \multicolumn{3}{c}{K-means} & \multicolumn{3}{c}{Bisecting k-means} \\
+    \cmidrule(lr){2-4}\cmidrule(l){5-7}
+    \(k\) & Silhouette & SD & ARI & Silhouette & SD & ARI \\
+    \midrule
+    2 & .7768 & .1077 & .6562 & .2489 & .0000 & 1.0000 \\
+    3 & .7380 & .0000 & 1.0000 & .7607 & .0000 & 1.0000 \\
+    4 & .8217 & .0005 & .9982 & .6261 & .0000 & 1.0000 \\
+    5 & .7515 & .0003 & .9962 & .6953 & .0000 & 1.0000 \\
+    6 & .7730 & .0301 & .9237 & .6932 & .0000 & 1.0000 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+K-means with four centers led the comparison in Table~\ref{est:cluster-grid}. Its mean validation silhouette was \(0.821733\) and mean ARI was \(0.998225\). The best bisecting setting by silhouette was \(k=3\) with \(0.760667\), even though it gave identical validation assignments across seeds. At the other extreme, the k-means \(k=6\) mean training WSSSE was \(12\,933.15\), below the \(19\,434.13\) for \(k=4\), while its validation silhouette was lower. The fit selected for scoring used seed 42. Its training WSSSE was \(19\,695.48\) and its validation WSSSE was \(1\,800.30\), with validation silhouette \(0.822072\).
+
+\section{Held-out cluster profiles and retrospective interpretation}
+
+The frozen centers produced a test WSSSE of \(14\,843.85\) and a silhouette of \(0.840812\). There were three occupied test clusters. The fourth fitted center, cluster 1, was supported by one training task and received zero assignments in validation and test. Its original-scale center has mean CPU use/request \(29.91\), which identifies an extreme request-relative training observation. These results describe the geometry of three occupied groups in the held-out period. They supply no evidence of a fourth recurring group there.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Task profile summaries and nearest observed examples. Each median pair gives the componentwise median of the mean ratio and its three-window standard deviation. Nearest tasks minimize standardized Euclidean distance among assigned test points, with a training exemplar for the empty center. All listed episode IDs are 1.}
+  \label{est:cluster-profiles}
+  \begin{tabularx}{\linewidth}{@{}lrccXr@{}}
+    \toprule
+    Cluster & Test \(n\) & CPU medians & RAM medians & Collection / instance & Distance \\
+    \midrule
+    0 & 3,656 & \(1.131,\ .093\) & \(.585,\ .005\) & \texttt{400143267503} / 0 & .563 \\
+    1 & 0     & -- & -- & \texttt{380741627039} / 0 (train) & .000 \\
+    2 & 2,252 & \(.827,\ .475\) & \(.616,\ .284\) & \texttt{399761913196} / 627 & .406 \\
+    3 & 671   & \(.253,\ .189\) & \(.257,\ .281\) & \texttt{400199232398} / 0 & .491 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Cluster 0 combined the highest median test CPU intensity with almost flat RAM use over the three windows. Cluster 2 had substantially more variation in both resources, with median CPU and RAM ratio deviations of \(0.475\) and \(0.284\). Cluster 3 had low median intensity for both resources and appreciable RAM variation. The observed tasks in Table~\ref{est:cluster-profiles} are close to the fitted training centers in four dimensions. Since the centers are training summaries, a nearest exemplar need not have the same raw profile as the median held-out member. The center for cluster 0, for example, has a training CPU ratio mean of \(0.683\), below the test median of \(1.131\).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.98\linewidth]{figures/cluster_evidence.png}
+  \caption{Validation silhouette with between-seed standard deviation, a two-coordinate projection of the held-out assignments, and resource-specific full-history slack within each occupied group. The projection shows log-transformed mean use/request. Assignment uses all four standardized coordinates.}
+  \label{est:cluster-evidence}
+\end{figure}
+
+To interpret the profiles, we joined each held-out task to the Midsem full-history table by collection and instance index. Its stored CPU and RAM use/request ratios determine whether each resource separately falls below \(0.20\). All 6,579 test tasks matched. The resulting cross-tab concerns longer-history usage available for retrospective analysis and is excluded from the feature vectors, model fit, and selection.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Full-history resource underuse by held-out cluster. The last column is the share with a use/request ratio below 0.20 in at least one resource.}
+  \label{est:cluster-slack}
+  \begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+    \toprule
+    Cluster & CPU only & RAM only & Both & Neither & Any \\
+    \midrule
+    0 & 18  & 286 & 32  & 3,320 & 9.19\% \\
+    1 & 0   & 0   & 0   & 0     & -- \\
+    2 & 267 & 147 & 97  & 1,741 & 22.69\% \\
+    3 & 143 & 46  & 425 & 57    & 91.51\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Table~\ref{est:cluster-slack} and Figure~\ref{est:cluster-evidence} show that cluster 3 contains the strongest concentration of full-history underuse. Its largest category is underuse in both resources, with 425 of 671 members. The lesser concentration in cluster 0 is mostly RAM-only. These frequencies characterize a historical sample selected by early-window eligibility. The distance estimates and the retrospective shares cannot determine how far an individual reservation can be reduced safely. That requires a separate replay with explicit exceedance constraints.
+
+\section{Dependence and reproducibility}
+
+Validation contained tasks from just four jobs, and two jobs supplied 916 of its 918 profiles. The largest three test jobs supplied 6,405 of 6,579 profiles. The job with the cutoff tie also appeared in validation, so a chronological task split can preserve considerable within-job dependence across periods. Both validation ARI and test silhouette are task-level quantities for these workloads. Establishing recurring cluster identities across jobs would require validation on more independent workloads. The extreme singleton center also shows how strongly a very small request or large use/request ratio can affect a squared-distance fit. The early profile discards intra-window peaks and later phases of execution, which further constrains interpretation.
+
+The command \texttt{python -m endsem.run full clustering} builds the 30-fit comparison from the prepared active-placement profiles. The audit reconstructed all profile values, the fitted scaling constants, nearest-center assignments on validation and test, the two silhouettes, test WSSSE, and the retrospective categories using the saved data. The saved task assignments provide original-scale features, assigned group identifiers, and distances for reproducing the aggregate results.

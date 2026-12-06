@@ -1,0 +1,13 @@
+Feature,Bin,Count,Pct
+Job task_count,SingleTask,20109,78.11
+Job task_count,SmallFleet,4466,17.35
+Job task_count,LargeFleet,1171,4.55
+Job mean_req_cpus,LowCPU,8582,33.33
+Job mean_req_cpus,MedCPU,8582,33.33
+Job mean_req_cpus,HighCPU,8582,33.33
+Job mean_req_mem,LowMem,8582,33.33
+Job mean_req_mem,MedMem,8582,33.33
+Job mean_req_mem,HighMem,8582,33.33
+Task CPU Util Ratio,Moderate_20to70pct,16738,58.71
+Task CPU Util Ratio,SlackHog_Under20pct,6183,21.69
+Task CPU Util Ratio,Efficient_Over70pct,5588,19.6

@@ -1,0 +1,51 @@
+\chapter{Building chronological cohorts in PySpark}
+\label{ch:engineering}
+A job's final configuration and a task's lifetime mean are convenient features for explaining a completed trace. Both can contain information that arrived after an operational decision. For the end-semester version we retained the original exports and rebuilt four datasets around explicit observation times. Each dataset has a declared key and a defined consumer. One is deliberately retrospective because its purpose is to verify exact frequent-itemset counts against the midsemester investigation.
+
+\section{Four related data products}
+\begin{table}[htbp]\centering\small
+\caption{The final analytical inputs. Rows from one product are not interchangeable with rows from the others.}
+\begin{tabularx}{\linewidth}{@{}l r X@{}}\toprule
+Product & Rows & Key and contents\\\midrule
+Job baskets & 25,746 & One per collection. Sorted, distinct categorical items use the original midsemester bin assignments.\\
+Job examples & 23,394 & One per eligible collection with submission and terminal timestamps, six observable features, label and period.\\
+Task windows & 720,970 & One per task and observed start time. The record includes machine, episode, end time, duration, current requests and measured usage.\\
+Task profiles & 18,047 & One per eligible logical task. The first three consecutive completed windows in its first qualifying episode establish the profile and its timestamp.\\\bottomrule
+\end{tabularx}\end{table}
+
+The Spark pipeline keeps IDs and timestamps in 64-bit integer fields. It applies the trace's microsecond scale before computing durations in seconds. The stored intermediate tables use Parquet so downstream stages can read only the columns their analysis needs. Local Arrow writes materialize the four bounded results on the project laptop. Spark performs the joins, window operations, aggregation and model fitting~\cite{spark}. The association benchmark deliberately preserves the existing bins, including how tied request values were assigned to equal-frequency groups. Recomputing slightly different bins would make an algorithm comparison inseparable from a change in transactions.
+
+\section{What is available at submission?}
+The classifier takes a snapshot at the first recorded \texttt{SUBMIT}. The time must be inside the observation interval, and the retained submission features must be unambiguous when events tie. A job with a last event such as \texttt{SCHEDULE} has an unresolved ending at the end of its observed history and receives no terminal training label. A job can start early and finish late. Assigning it to training solely by its early start could give the learner a label that would still have been unknown at the validation date.
+
+We therefore first divided eligible jobs chronologically by submission time, then required the label to be observable in the same period. Of 23,430 jobs before that availability check, 36 crossed a boundary. The resulting class distribution changed substantially over time, as Table~\ref{est:class-cohort} shows. A model that always predicts the majority class consequently looks particularly accurate in the last period. Macro-F1, normal-finish recall and the confusion matrix expose the effect.
+
+
+
+\section{Attaching the correct request to measured demand}
+An interval starting at time \(t\) needs the request that was in effect for that task at \(t\). Looking for the largest request over the task's whole history would import future updates. The pipeline orders event-time snapshots and interval starts within each task. When their timestamps tie, the event is considered before the interval start. For a window to enter the replay, its latest event-time snapshot must resolve to a positive CPU request and a positive RAM request. Ambiguous request values at that time fail this check. Subsequent timestamps can establish a usable snapshot again.
+
+An independent reconstruction exposed another distinction: the persistence of telemetry after a teardown event. A record of resource use can still be logged after a task was cancelled or finished. Such a row does not establish that Borg could have chosen a new reservation for an active task at that time. The final cohort requires a schedule or running-update event in the latest snapshot and excludes a simultaneous eviction or termination. When the active snapshot gives a machine ID, its placement must agree with the usage record. An interior event can change the request or state during an interval. We exclude that interval because assigning its entire measured average to a single starting state would be ambiguous.
+
+The raw usage file contained 920,439 records. Deduplication and interval checks, including validity of timestamps, machine identifiers and non-overlap, retained 892,676. After request, active placement and split checks, 720,970 windows remained. In an independent sample of 513 tasks, the reviewer reconstructed 11,401 retained windows and identified 1,282 otherwise eligible observations after teardown, 66 without an active event and five placement disagreements. These sample counts explain the mechanism of the correction. The totals for the whole dataset come from the full pipeline.
+
+An episode is a contiguous stretch for one task on one machine that respects lifecycle resets. A restart or eviction can end it even if the task key is reused. A missing interval breaks continuity because demand during the gap is unknown. The policy begins collecting history again at an episode or split boundary. Within the retrospective evaluation, stability over a completed window determines eligibility. The recommendation uses the starting request and earlier completed usage; a live scheduler would only learn later whether the entire interval remained stable.
+
+\section{Selecting periods and protecting the test results}
+We targeted chronological splits near 60/20/20 for each temporal experiment, keeping observations with the same boundary timestamp together. The clustering experiment timestamps a profile when its third window finishes. The policy timestamps a decision at the beginning of a window. Submission time is meaningful for jobs and has a different distribution. Separate boundaries follow naturally from these three prediction or observation times.
+
+\begin{table}[htbp]\centering
+\caption{Final population of each temporal experiment. Period boundaries are specific to the input product.}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Product & Training & Validation & Test\\\midrule
+Job examples & 14,032 & 4,674 & 4,688\\
+Task profiles & 10,550 & 918 & 6,579\\
+Usage windows & 430,045 & 146,533 & 144,392\\\bottomrule
+\end{tabular}\end{table}
+
+Ties have a visible effect on cluster validation. At the validation/test boundary, 3,533 profiles shared one cutoff time, all from one job. Moving some of those observations across the boundary to meet a desired percentage would weaken the temporal interpretation. Keeping them together resulted in 918 validation profiles from just four jobs. The concentration matters when evaluating silhouette and selecting the number of clusters. It also illustrates a distinction between the number of rows and the number of independent workload families represented.
+
+For classification, preprocessing and model fitting use training data, architecture selection uses the validation period, and the chosen models are scored on the later test period. For clustering, scaling and centers are fitted on training profiles and the candidate configuration is selected on validation profiles. For the policy, the evolutionary search selects a rule from validation scores and evaluates that fixed rule on test. Itemset discovery, by contrast, asks a descriptive question about the complete basket population. Historical outcomes can appear among its items. They are excluded from the submission-time feature vector.
+
+\section{Execution and audit trail}
+We used a local Spark session with four worker threads, a 6\,GiB driver setting and 16 shuffle partitions. The recorded environment was Python 3.13.17, Spark 4.3.0 and a 64-bit Java 17 runtime. Stage outputs include cohort counts, configurations, runtime metadata and evidence at the grain needed to check a claim. A row-level prediction file allows a reader to reproduce the confusion matrix; an itemset file allows exact support comparison; a table of validation policies allows independent verification of the feasible optimum. The final chapter describes how these checks constrain the interpretation of the results.

@@ -1,0 +1,3 @@
+Prescriptive Policy,Target Population,Primary System Benefit,Actionable Mechanism,Cluster Efficiency Gain
+Policy 1: Automated Slack Reclamation (Right-sizing Slack Hogs by 50%),"12,298 Slack Hog Tasks (43.1%)",Reclaims 79.49 GCU Cores (18.9%) & 62.85 RAM Units (23.6%),Borglet OS kernel dynamically shrinks assigned_memory limit and repacks nodes,+23.6% Available Cluster RAM
+Policy 2: Child Eviction Guard (Automated Autoscaling for Dependent Jobs),891 Dependent Child Tasks (3.1%),Prevents 891 cascading termination cycles,Mandate vertical_scaling=3 (FULLY_AUTOMATED) for child jobs at submission,-3.1% Scheduler Placement Churn

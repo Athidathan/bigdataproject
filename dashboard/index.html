@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Team 32's interactive analysis of the Google Borg cluster trace.">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>Borg Workload Explorer</title>
+  <link rel="stylesheet" href="./dashboard.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="#overview">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>Borg Lab<small>TEAM 32</small></span>
+    </a>
+    <nav aria-label="Dashboard">
+      <a href="#overview"><span class="nav-icon overview-icon" aria-hidden="true"></span>Overview</a>
+      <div class="nav-caption">EXPERIMENTS</div>
+      <a href="#association"><span class="nav-icon association-icon" aria-hidden="true"></span>Association mining</a>
+      <a href="#classification"><span class="nav-icon classification-icon" aria-hidden="true"></span>Job classification</a>
+      <a href="#clustering"><span class="nav-icon clustering-icon" aria-hidden="true"></span>Task clustering</a>
+      <a href="#reservations"><span class="nav-icon reservations-icon" aria-hidden="true"></span>Reservation replay</a>
+      <div class="nav-divider"></div>
+      <a href="#methods"><span class="nav-icon methods-icon" aria-hidden="true"></span>Data &amp; methods</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="trace-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div>Google Borg trace<small>May 2019 · v3</small></div>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="breadcrumb">Research dashboard <span>/</span> <strong id="breadcrumb">Overview</strong></div>
+      <a class="report-link" href="./assets/Team32_Project_Report.pdf" target="_blank" rel="noopener"><span class="nav-icon methods-icon" aria-hidden="true"></span>Project report</a>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <p id="loading" role="status">Loading experiment results…</p>
+      <noscript>This dashboard requires JavaScript to display the experiment results.</noscript>
+    </main>
+  </div>
+</body>
+</html>

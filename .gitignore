@@ -66,3 +66,6 @@ service-account.json
 /outputs/latex_report/*.toc
 /outputs/latex_report/.submission-*.pdf
 /outputs/latex_report/tmp*/
+
+# Built dashboard for static hosting
+/dashboard/dist/

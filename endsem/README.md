@@ -2,6 +2,8 @@
 
 The integrated submission is [Team32_Project_Report.pdf](../outputs/latex_report/Team32_Project_Report.pdf). Its [LaTeX build instructions](../outputs/latex_report/README.md) cover both semester phases and the final reference appendix. The experiment command below also generates the earlier HTML-derived report for comparison.
 
+The [dashboard](../dashboard/README.md) uses the saved experiment summaries and includes a GitHub Pages workflow.
+
 Run these commands from the project root with the Python environment that has PySpark, PyArrow, NumPy, pandas, scikit-learn, matplotlib, Playwright and pypdf. The tested environment uses Python 3.13 and PySpark 4.3 with a 64-bit JDK 17 selected by JAVA_HOME. The report renderer uses installed Chrome on Windows or Playwright Chromium elsewhere.
 
 ```powershell

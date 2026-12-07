@@ -1,5 +1,6 @@
 """Build the static dashboard from the checked-in experiment evidence."""
 
+import base64
 import csv
 import json
 import shutil
@@ -10,6 +11,7 @@ ROOT = DASHBOARD.parent
 RESULTS = ROOT / "endsem_results"
 REPORT = ROOT / "outputs" / "latex_report"
 DIST = DASHBOARD / "dist"
+NOTEBOOK = ROOT / "Google_Cluster_2019_Analytics.ipynb"
 
 THRESHOLDS = ("01", "02", "05", "10")
 POLICY_FIELDS = (
@@ -80,6 +82,10 @@ def collect():
 
     return {
         "audit": read_json(RESULTS / "data/audit.json"),
+        "exports": [
+            {"file": row["table_name"], "rows": int(row["row_count"])}
+            for row in csv_rows(summary_tables / "01_sampling_systems_audit.csv")
+        ],
         "midsem": [float(row["Slack % (Over-provisioned)"])
                    for row in csv_rows(summary_tables / "03_resource_slack_summary.csv")[:2]],
         "association": {
@@ -114,16 +120,42 @@ def collect():
     }
 
 
+def collect_figures():
+    notebook = read_json(NOTEBOOK)
+    figures = []
+    for entry in read_json(DASHBOARD / "figures.json"):
+        source = entry["source"]
+        if source.startswith("notebook:"):
+            _, cell, output = source.split(":")
+            image = notebook["cells"][int(cell)]["outputs"][int(output)]["data"]["image/png"]
+            content = base64.b64decode("".join(image))
+            filename = f"notebook-{cell}-{output}.png"
+        else:
+            path = ROOT / source
+            content = path.read_bytes()
+            filename = path.name
+        if content[:4] == b"RIFF" and content[8:12] == b"WEBP":
+            filename = Path(filename).with_suffix(".webp").name
+        elif not content.startswith(b"\x89PNG\r\n\x1a\n"):
+            raise ValueError(f"Expected PNG or WebP image data for {source}")
+        figures.append(({**entry, "filename": filename}, content))
+    if len({figure["filename"] for figure, _ in figures}) != len(figures):
+        raise ValueError("Figure filenames must be unique")
+    return figures
+
+
 def build():
-    data = json.dumps(collect(), separators=(",", ":"), allow_nan=False)
+    figures = collect_figures()
+    data = collect()
+    data["figures"] = [figure for figure, _ in figures]
     assets = DIST / "assets"
     assets.mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "dashboard.css", "app.js"):
+    for name in ("index.html", "dashboard.css", "app.js", "guide.js"):
         shutil.copyfile(DASHBOARD / name, DIST / name)
     shutil.copyfile(REPORT / "Team32_Project_Report.pdf", assets / "Team32_Project_Report.pdf")
-    for name in ("task_timeline.png", "prediction_screenshot.png", "cluster_evidence.png"):
-        shutil.copyfile(REPORT / "figures" / name, assets / name)
-    (DIST / "results.json").write_text(data, encoding="utf-8")
+    for figure, content in figures:
+        (assets / figure["filename"]).write_bytes(content)
+    (DIST / "results.json").write_text(json.dumps(data, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     print(f"Dashboard built in {DIST}")
 
 

@@ -1,6 +1,6 @@
 # Borg Workload Explorer
 
-Team 32's dashboard covers frequent itemsets, submission-time job prediction, task clustering, and reservation replay on the May 2019 Borg trace. It includes the integrated project report and the original Spark scoring screenshot.
+Team 32's dashboard introduces the May 2019 Borg trace and the questions behind the workload, job pattern, prediction, clustering, and reservation experiments. Each experiment page explains its charts and terms. The figure library collects the saved figures, early exports, notebook plots, and scoring screenshots.
 
 ## Build and preview
 
@@ -19,4 +19,4 @@ For GitHub Pages, push the dashboard and workflow to the repository. In **Settin
 
 For another static host, upload the files inside `dashboard/dist/` so that `index.html` is at the site root. The build also works under a subpath.
 
-The deployment includes the aggregate experiment snapshot, the two prediction examples already in the report, and the report and evidence images. The main comparisons use saved validation and test results. The priority selector displays the two stored sensitivity scores.
+The deployment includes the aggregate experiment snapshot, the two prediction examples already in the report, and the report and evidence images. The main comparisons use saved validation and test results. The priority selector displays the two stored sensitivity scores. Update [figures.json](figures.json) to add a plot and its caption. Notebook plots are read from saved outputs during the build.

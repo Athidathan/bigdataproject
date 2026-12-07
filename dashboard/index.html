@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Team 32's interactive analysis of the Google Borg cluster trace.">
+  <meta name="description" content="A beginner-friendly guide to Team 32's study of how Google Borg runs jobs and reserves computing resources.">
   <meta name="theme-color" content="#f6f7f4">
   <title>Borg Workload Explorer</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./dashboard.css">
   <script type="module" src="./app.js"></script>
 </head>
@@ -18,13 +19,15 @@
     </a>
     <nav aria-label="Dashboard">
       <a href="#overview"><span class="nav-icon overview-icon" aria-hidden="true"></span>Overview</a>
-      <div class="nav-caption">EXPERIMENTS</div>
-      <a href="#association"><span class="nav-icon association-icon" aria-hidden="true"></span>Association mining</a>
-      <a href="#classification"><span class="nav-icon classification-icon" aria-hidden="true"></span>Job classification</a>
-      <a href="#clustering"><span class="nav-icon clustering-icon" aria-hidden="true"></span>Task clustering</a>
-      <a href="#reservations"><span class="nav-icon reservations-icon" aria-hidden="true"></span>Reservation replay</a>
+      <a href="#methods"><span class="nav-icon methods-icon" aria-hidden="true"></span>The dataset</a>
+      <div class="nav-caption">RESEARCH QUESTIONS</div>
+      <a href="#workload"><span class="nav-icon workload-icon" aria-hidden="true"></span>Workload &amp; usage</a>
+      <a href="#association"><span class="nav-icon association-icon" aria-hidden="true"></span>Job patterns</a>
+      <a href="#classification"><span class="nav-icon classification-icon" aria-hidden="true"></span>Predicting job endings</a>
+      <a href="#clustering"><span class="nav-icon clustering-icon" aria-hidden="true"></span>Grouping tasks</a>
+      <a href="#reservations"><span class="nav-icon reservations-icon" aria-hidden="true"></span>Reducing reservations</a>
       <div class="nav-divider"></div>
-      <a href="#methods"><span class="nav-icon methods-icon" aria-hidden="true"></span>Data &amp; methods</a>
+      <a href="#figures"><span class="nav-icon figures-icon" aria-hidden="true"></span>Figure library</a>
     </nav>
     <div class="sidebar-foot">
       <div class="trace-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -41,5 +44,13 @@
       <noscript>This dashboard requires JavaScript to display the experiment results.</noscript>
     </main>
   </div>
+  <dialog id="figure-dialog" aria-labelledby="figure-dialog-title">
+    <div class="dialog-content">
+      <header><h2 id="figure-dialog-title"></h2><form method="dialog"><button class="button" type="submit">Close</button></form></header>
+      <img id="figure-dialog-image" alt="">
+      <p id="figure-dialog-caption"></p>
+      <a id="figure-dialog-original" href="./" target="_blank" rel="noopener">Open original image</a>
+    </div>
+  </dialog>
 </body>
 </html>
